@@ -6,6 +6,8 @@
 // Eco-Track is distributed WITHOUT ANY WARRANTY; see LICENSE for details.
 // See LICENSE in the project root for full license text.
 const Ticket = require('../../models/ticket.model');
+const investigation = require('./ticket-investigation.controller');
+const { free, terminal, openTicket } = require('../../integrations/sirocco/ticket-workflow');
 
 // [GET] /admin/tickets - Danh sách tất cả tickets
 module.exports.index = async (req, res) => {
@@ -51,7 +53,8 @@ module.exports.detail = async (req, res) => {
 
         res.render('admin/pages/ticket/detail', {
             title: 'Chi tiết phản hồi',
-            ticket
+            ticket,
+            ...await investigation.locals(req, ticket)
         });
     } catch (err) {
         console.error('Ticket detail error:', err);
@@ -70,7 +73,11 @@ module.exports.updateStatus = async (req, res) => {
             return res.redirect(req.get('Referrer') || `${req.app.locals.prefixAdmin}/dashboard`);
         }
 
-        await Ticket.findByIdAndUpdate(req.params.id, { status });
+        const allowed = status === 'closed' ? [free, terminal] : [free];
+        const result = await Ticket.updateOne({ _id: req.params.id, ...openTicket, $or: allowed }, { $set: { status } });
+        if (!result.matchedCount) {
+            return res.status(409).send('Phản ánh đang theo quy trình điều tra hoặc không còn tồn tại.');
+        }
         
         req.flash('success', 'Cập nhật trạng thái thành công');
         res.redirect(req.get('Referrer') || `${req.app.locals.prefixAdmin}/dashboard`);
@@ -121,10 +128,12 @@ module.exports.updateNote = async (req, res) => {
 // [DELETE] /admin/tickets/:id - Xóa ticket
 module.exports.delete = async (req, res) => {
     try {
-        await Ticket.findByIdAndUpdate(req.params.id, {
-            deleted: true,
-            deletedAt: new Date()
+        const result = await Ticket.updateOne({ _id: req.params.id, ...openTicket, $or: [free, terminal] }, {
+            $set: { deleted: true, deletedAt: new Date() }
         });
+        if (!result.matchedCount) {
+            return res.status(409).send('Chờ điều tra hoàn tất trước khi xóa phản ánh.');
+        }
 
         req.flash('success', 'Xóa phản hồi thành công');
         res.redirect(req.app.locals.prefixAdmin + '/tickets');

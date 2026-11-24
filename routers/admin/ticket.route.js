@@ -8,6 +8,7 @@
 const express = require('express');
 const router = express.Router();
 const controller = require('../../controllers/admin/ticket.controller');
+const investigation = require('../../controllers/admin/ticket-investigation.controller');
 
 // API routes (must be before :id routes)
 router.get('/api/stats', controller.stats);
@@ -17,6 +18,9 @@ router.get('/', controller.index);
 router.get('/:id', controller.detail);
 
 // Actions
+router.post('/:id/investigation/assign', investigation.authorize, investigation.assign);
+router.post('/:id/investigation/resolve', investigation.authorize, investigation.resolve);
+router.post('/:id/investigation/retry', investigation.authorize, investigation.retry);
 router.patch('/:id/status', controller.updateStatus);
 router.patch('/:id/priority', controller.updatePriority);
 router.patch('/:id/note', controller.updateNote);

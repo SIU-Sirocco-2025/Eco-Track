@@ -1,0 +1,9 @@
+{
+  "schema": "sirocco.integration@1",
+  "id": "ecotrack-ticket",
+  "name": "EcoTrack — điều tra phản ánh",
+  "version": "1.0.0",
+  "contractVersion": "2.0",
+  "requiredScopes": ["workflow.read", "workflow.start", "workflow.complete"],
+  "workflow": "ticket-investigation.bpmn20.xml"
+}
