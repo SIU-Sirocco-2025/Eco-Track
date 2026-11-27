@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:flowable="http://flowable.org/bpmn" targetNamespace="urn:ecotrack:ticket">
+  <process id="ecotrack-ticket-investigation" name="Điều tra phản ánh EcoTrack" isExecutable="true">
+    <startEvent id="start"/>
+    <sequenceFlow id="to-investigation" sourceRef="start" targetRef="investigate"/>
+    <userTask id="investigate" name="Đối chiếu phản ánh và ghi nhận kết luận" flowable:assignee="${investigator}"/>
+    <sequenceFlow id="to-end" sourceRef="investigate" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

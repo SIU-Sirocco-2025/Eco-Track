@@ -77,6 +77,8 @@ block main
                                 p
                                     +formatDateTime(ticket.updatedAt)
 
+                include investigation.pug
+
                 // Ghi chú admin
                 .card
                     .card-header.bg-warning
@@ -118,17 +120,17 @@ block main
                                         when 'closed'
                                             span.badge.bg-secondary Đã đóng
                             
-                            .mb-3
-                                label.form-label Cập nhật trạng thái:
-                                select.form-select(name="status" required)
-                                    option(value="pending" selected=ticket.status === 'pending') Chờ xử lý
-                                    option(value="in-progress" selected=ticket.status === 'in-progress') Đang xử lý
-                                    option(value="resolved" selected=ticket.status === 'resolved') Đã giải quyết
-                                    option(value="closed" selected=ticket.status === 'closed') Đã đóng
-                            
-                            button.btn.btn-info.w-100(type="submit")
-                                i.bi.bi-check-circle.me-1
-                                | Cập nhật
+                            if !ticket.investigation
+                                .mb-3
+                                    label.form-label Cập nhật trạng thái:
+                                    select.form-select(name="status" required)
+                                        option(value="pending" selected=ticket.status === 'pending') Chờ xử lý
+                                        option(value="in-progress" selected=ticket.status === 'in-progress') Đang xử lý
+                                        option(value="resolved" selected=ticket.status === 'resolved') Đã giải quyết
+                                        option(value="closed" selected=ticket.status === 'closed') Đã đóng
+                                button.btn.btn-info.w-100(type="submit") Cập nhật
+                            else if ticket.investigation.state === 'completed' && ticket.status === 'resolved'
+                                button.btn.btn-info.w-100(type="submit" name="status" value="closed") Đóng phản ánh
 
                 // Độ ưu tiên
                 .card.mb-3
@@ -171,6 +173,6 @@ block main
                             | Hành động
                     .card-body
                         form(method="POST" action=`/admin/tickets/${ticket._id}?_method=DELETE` onsubmit="return confirm('Xác nhận xóa phản hồi này?')")
-                            button.btn.btn-danger.w-100(type="submit")
+                            button.btn.btn-danger.w-100(type="submit" disabled=!!ticket.investigation && ticket.investigation.state !== 'completed')
                                 i.bi.bi-trash.me-1
                                 | Xóa phản hồi

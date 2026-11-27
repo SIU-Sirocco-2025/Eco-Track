@@ -1,0 +1,60 @@
+//- SPDX-License-Identifier: GPL-3.0-or-later
+if investigationEnabled
+    - const item = ticket.investigation
+    - const base = prefixAdmin + '/tickets/' + ticket._id + '/investigation/'
+    if item || (investigationAssignees && investigationAssignees.length)
+        section#sirocco-investigation.card.mb-4(data-state=item ? item.state : 'new' aria-label="Điều tra phản ánh")
+            .card-header
+                h5.mb-0 Điều tra phản ánh
+            .card-body
+                if !item
+                    form(method="post" action=base + 'assign')
+                        input(type="hidden" name="csrf" value=investigationCsrf)
+                        .mb-3
+                            label.form-label(for="investigation-assignee") Người điều tra
+                            select#investigation-assignee.form-select(name="assignee" required)
+                                option(value="") Chọn người điều tra
+                                each account in investigationAssignees
+                                    option(value=account._id)= account.fullName
+                        .mb-3
+                            label.form-label(for="investigation-source") Mã hồ sơ xác minh PM2.5 (nếu có)
+                            input#investigation-source.form-control(name="sourceCaseId" maxlength="64" pattern="[a-f0-9]{64}" aria-describedby="investigation-source-help")
+                            small#investigation-source-help.text-muted Lấy mã cuối đường dẫn hồ sơ xác minh.
+                        button.btn.btn-primary(type="submit") Giao điều tra
+                else
+                    - const stages = { queued: 'Đang gửi yêu cầu', assigned: 'Chờ người được giao', submitted: 'Đang đối soát kết luận', completed: 'Kết luận đã được xác nhận' }
+                    p.fw-semibold(role="status")= stages[item.state]
+                    p Người điều tra: #{investigationAssigneeName || 'Tài khoản đã ngừng hoạt động'}
+                    if item.source
+                        p.mb-1
+                            a(href='/sirocco/review/' + item.source.caseId) Hồ sơ xác minh PM2.5 đính kèm
+                        p.small.text-break SHA-256: #{item.source.sha256}
+                    if item.processId
+                        p.small.text-break Mã quy trình Core: #{item.processId}
+                    if item.decision
+                        p Kết luận điều tra: #{investigationDecisions[item.decision]}
+                    if item.confirmedAt
+                        p.small Xác nhận lúc #{moment(item.confirmedAt).format('DD/MM/YYYY HH:mm:ss')}
+                    if item.lastError && ['queued', 'submitted'].includes(item.state)
+                        p.text-muted(role="status")
+                            if item.nextAttemptAt
+                                | Chờ Sirocco Core phản hồi. EcoTrack sẽ gửi lại yêu cầu đã lưu.
+                            else
+                                | Cần kiểm tra kết nối Sirocco Core trước khi gửi lại.
+                            small.d-block= item.lastError
+                    if item.state === 'assigned' && item.assignee === investigationActor
+                        form(method="post" action=base + 'resolve')
+                            input(type="hidden" name="csrf" value=investigationCsrf)
+                            .mb-3
+                                label.form-label(for="investigation-decision") Kết luận điều tra
+                                select#investigation-decision.form-select(name="decision" required)
+                                    option(value="") Chọn kết luận
+                                    each label, value in investigationDecisions
+                                        option(value=value)= label
+                            button.btn.btn-primary(type="submit") Gửi kết luận
+                    if ['queued', 'submitted'].includes(item.state)
+                        a.btn.btn-outline-primary(href=prefixAdmin + '/tickets/' + ticket._id) Tải trạng thái mới
+                        if item.lastError && !item.nextAttemptAt && [item.requestedBy, item.assignee].includes(investigationActor)
+                            form.d-inline-block.ms-2(method="post" action=base + 'retry')
+                                input(type="hidden" name="csrf" value=investigationCsrf)
+                                button.btn.btn-secondary(type="submit") Thử lại yêu cầu đã lưu

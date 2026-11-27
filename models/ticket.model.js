@@ -7,6 +7,32 @@
 // See LICENSE in the project root for full license text.
 const mongoose = require('mongoose');
 
+const investigationSchema = new mongoose.Schema({
+    state: { type: String, enum: ['queued', 'assigned', 'submitted', 'completed'], required: true },
+    definitionId: String,
+    reference: String,
+    requestedBy: String,
+    assignee: String,
+    assigneeRef: String,
+    source: {
+        type: new mongoose.Schema({
+            caseId: String, sha256: String,
+        }, { _id: false }),
+        default: undefined
+    },
+    requestedAt: Date,
+    processId: String,
+    taskId: String,
+    decision: { type: String, enum: ['discrepancy', 'explained'] },
+    submittedAt: Date,
+    confirmedAt: Date,
+    attempts: Number,
+    nextAttemptAt: Date,
+    lastError: String,
+    lease: String,
+    leaseUntil: Date,
+}, { _id: false });
+
 const ticketSchema = new mongoose.Schema({
     fullName: {
         type: String,
@@ -51,10 +77,13 @@ const ticketSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
-    deletedAt: Date
+    deletedAt: Date,
+    investigation: { type: investigationSchema, default: undefined }
 }, {
     timestamps: true
 });
+
+ticketSchema.index({ 'investigation.state': 1, 'investigation.nextAttemptAt': 1 }, { sparse: true });
 
 const Ticket = mongoose.model('Ticket', ticketSchema, 'tickets');
 

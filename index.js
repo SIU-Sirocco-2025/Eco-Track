@@ -63,6 +63,14 @@ app.use(passport.session());
 app.locals.moment = moment;
 app.locals.prefixAdmin = system.prefixAdmin;
 app.locals.prefixApi = system.prefixAPI;
+if (process.env.SIROCCO_TICKET_DEFINITION_ID) {
+  if (!/^[a-zA-Z0-9_.:-]{1,200}$/.test(process.env.SIROCCO_TICKET_DEFINITION_ID)) {
+    throw new Error('Mã định nghĩa quy trình điều tra không hợp lệ.');
+  }
+  const { runTicketWorker } = require('./integrations/sirocco/ticket-workflow');
+  app.locals.siroccoTicketDefinition = process.env.SIROCCO_TICKET_DEFINITION_ID;
+  runTicketWorker(process.env);
+}
 // TinyMCE
 app.use('/tinymce', express.static(path.join(__dirname, 'node_modules', 'tinymce')));
 // End TinyMCE

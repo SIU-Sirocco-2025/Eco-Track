@@ -16,14 +16,14 @@ function retryDelay(response, now = Date.now()) {
   return response.status === 429 && /^\d+(?:\.\d+)?$/.test(reset) && valid(resetDelay) ? resetDelay : 0;
 }
 class Connector {
-  constructor({ url, token, clientId = manifest.id, deploy = false, recordCapabilities, timeout = 45000 }) {
+  constructor({ url, token, clientId = manifest.id, deploy = false, recordCapabilities, objects = true, timeout = 45000 }) {
     let parsed;
     try { parsed = new URL(url); } catch { throw new ConnectorError('CONNECTOR_CONFIGURATION'); }
     if ((!['https:'].includes(parsed.protocol) && !(parsed.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname))) ||
         parsed.pathname !== '/api/core/connector' || parsed.username || parsed.password || parsed.search || parsed.hash ||
         typeof token !== 'string' || token.length < 32 || token.length > 512 || !/^[a-z][a-z0-9_-]{0,39}$/.test(clientId) ||
         !Number.isInteger(timeout) || timeout < 1 || timeout > 120000) throw new ConnectorError('CONNECTOR_CONFIGURATION');
-    Object.assign(this, { url, token, clientId, deploy, recordCapabilities, timeout });
+    Object.assign(this, { url, token, clientId, deploy, recordCapabilities, objects, timeout });
   }
   async send(path, body, headers = {}, binary = false) {
     if (!['/contract', '/ready', '/ready/workflow', '/ready/storage', '/ready/scanner', '/ready/records',
@@ -55,7 +55,7 @@ class Connector {
   async negotiate() {
     const c = await this.send('/contract');
     const required = this.recordCapabilities ?? ['operations.journal', 'workflow.typed.scoped', 'workflow.process.start', 'workflow.task.complete',
-      'objects.read.scoped', 'objects.quarantine', 'objects.promote.verified', 'objects.scan.receipt',
+      ...(this.objects ? ['objects.read.scoped', 'objects.quarantine', 'objects.promote.verified', 'objects.scan.receipt'] : []),
       ...(this.deploy ? ['workflow.deploy.supported-bpmn'] : [])];
     if (c.contract !== 'sirocco.connector' || c.version !== '2.0' || c.authentication !== 'server-credential' ||
         c.isolation !== 'application-resources') throw new ConnectorError('CONNECTOR_CONTRACT_INCOMPATIBLE');
