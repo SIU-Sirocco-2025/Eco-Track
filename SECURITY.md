@@ -32,7 +32,7 @@ Third‑party services, upstream libraries, and user deployments are out of scop
 ## Supported Versions
 
 - main (active development): receives security updates
-- Latest tagged release (e.g., v1.1.x per [CHANGELOG.md](CHANGELOG.md)): receives critical fixes
+- Latest tagged release (e.g., v2.0.x per [CHANGELOG.md](CHANGELOG.md)): receives critical fixes
 - Older releases: best‑effort only
 
 ## Secure Deployment Checklist

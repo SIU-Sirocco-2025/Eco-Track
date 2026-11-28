@@ -1,6 +1,6 @@
 # Hướng dẫn đóng góp cho Eco-Track
 
-Cảm ơn bạn đã quan tâm đến Eco-Track! Vui lòng tuân thủ các nguyên tắc sau để đảm bảo quy trình đóng góp rõ ràng, minh bạch và phù hợp tiêu chí OLP.
+Cảm ơn bạn đã quan tâm đến Eco-Track! Vui lòng tuân thủ các nguyên tắc sau để đảm bảo quy trình đóng góp rõ ràng, minh bạch và đúng chuẩn mã nguồn mở.
 
 ## 1) Điều kiện tiên quyết
 - Đọc tổng quan dự án tại [README.md](README.md).
@@ -30,7 +30,7 @@ Cảm ơn bạn đã quan tâm đến Eco-Track! Vui lòng tuân thủ các nguy
 
 ## 3) Yêu cầu kỹ thuật tối thiểu
 - Node.js và npm/yarn tương thích với hướng dẫn tại [README.md](README.md).
-- Biến môi trường cấu hình theo mục “⚙️ Biến Môi Trường (.env)” trong [README.md](README.md).
+- Biến môi trường cấu hình theo mục [Cài đặt và Chạy thử](README.md#cài-đặt-và-chạy-thử).
 - Chạy thử cục bộ:
   - `npm run dev` hoặc `npm start` (xem [package.json](package.json)).
   - Tùy chọn cron thu thập OpenAQ: `node scripts/fetch-openaq-hours.js` và `node scripts/sync-openaq-to-districts.js`
@@ -55,7 +55,7 @@ Cảm ơn bạn đã quan tâm đến Eco-Track! Vui lòng tuân thủ các nguy
   - `fix: xu ly chong lan cron trong fetch-openaq-hours`
 
 ## 6) Tiêu chí đánh giá PR
-- Bám sát mục tiêu dự án và tiêu chí OLP (mã nguồn mở, dễ đọc, có tài liệu).
+- Bám sát mục tiêu dự án và chuẩn mã nguồn mở (mã dễ đọc, có kiểm thử và tài liệu rõ ràng).
 - Không phá vỡ API/route hiện có trừ khi có lý do và tài liệu rõ ràng trong [README.md](README.md) và [CHANGELOG.md](CHANGELOG.md).
 - Có hướng dẫn kiểm thử thủ công (bước chạy, endpoint, input mẫu).
 - Đảm bảo dữ liệu/seed không gây lỗi: xem `scripts/seed-72h-data.js`.

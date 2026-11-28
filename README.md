@@ -18,7 +18,7 @@
 <p>
   <a href="#tích-hợp-sirocco-core">Tích hợp Sirocco Core</a> ·
   <a href="#kiến-trúc-hệ-thống">Kiến trúc</a> ·
-  <a href="#tính-năng-và-dự-báo-lstm">Dự báo LSTM 24h</a> ·
+  <a href="#tính-năng-và-dự-báo-lstm-24h">Dự báo LSTM 24h</a> ·
   <a href="#api-rest-và-ngsi-ld">API &amp; NGSI-LD</a> ·
   <a href="#cài-đặt-và-chạy-thử">Cài đặt &amp; Chạy thử</a> ·
   <a href="#tài-liệu-và-giấy-phép">Tài liệu &amp; Giấy phép</a>
@@ -30,7 +30,7 @@
 
 **Eco-Track** thu thập, chuẩn hóa và dự báo chỉ số chất lượng không khí (AQI US/CN, PM2.5, PM1, thông số khí tượng) cho 16 khu vực tại TP. Hồ Chí Minh trên nền tảng Node.js, MongoDB và mô hình học sâu Python LSTM.
 
-Từ phiên bản [`v2.0.0`](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0), Eco-Track tham gia hệ sinh thái **SIU Sirocco** cho **OLP Phần mềm nguồn mở 2026** với tư cách một ứng dụng độc lập: giữ nguyên toàn bộ giao diện Pug/Leaflet, MongoDB riêng và mô hình dự báo, đồng thời kết nối qua HTTP tới [Sirocco Core](https://github.com/SIU-Sirocco-2026/sirocco-core) để đăng nhập SSO OIDC, kiểm dịch snapshot số đo PM2.5 và điều phối quy trình xác minh `review-v2`.
+Từ phiên bản [`v2.0.0`](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0), Eco-Track tham gia hệ sinh thái **SIU Sirocco** với tư cách một ứng dụng độc lập: giữ nguyên toàn bộ giao diện Pug/Leaflet, MongoDB riêng và mô hình dự báo, đồng thời kết nối qua HTTP tới [Sirocco Core](https://github.com/SIU-Sirocco-2026/sirocco-core) để đăng nhập SSO OIDC, kiểm dịch snapshot số đo PM2.5 và điều phối quy trình xác minh `review-v2`.
 
 <details open>
 <summary>Giao diện bản đồ AQI, dự báo 24h và màn hình đối soát nguồn PM2.5</summary>

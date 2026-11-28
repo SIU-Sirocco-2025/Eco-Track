@@ -52,7 +52,7 @@ Tài liệu hướng dẫn phát hành phiên bản mới theo chuẩn mã ngu�
   - Xem [PM2_GUIDE.md](PM2_GUIDE.md)
   - Start/Restart/Logs theo hướng dẫn
 - Môi trường:
-  - Kiểm tra `.env`: xem mục “⚙️ Biến Môi Trường (.env)” trong [README.md](README.md)
+  - Kiểm tra `.env`: xem mục [Cài đặt và Chạy thử](README.md#cài-đặt-và-chạy-thử)
 
 ## 7) Sau phát hành
 - Cập nhật liên kết Demo/Docs (nếu có) trong [README.md](README.md)
