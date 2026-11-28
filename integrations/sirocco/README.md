@@ -33,7 +33,7 @@ Mở `<SIROCCO_REVIEW_ORIGIN>/sirocco/review`, chọn đăng nhập và dùng t�
 4. Quản trị Core cấp client `ecotrack-2025` với các scope trong `manifest.json`, cộng `workflow.deploy` ở bước cài đặt. Credential chỉ giữ trên backend.
 5. Người vận hành chọn định danh reviewer. CLI yêu cầu actor hoàn tất trùng reviewer; đây là actor do ứng dụng khai báo, chưa có phiên SSO chứng minh danh tính.
 
-Quy trình cấp client và kiểm hợp đồng dùng [hướng dẫn Core](https://github.com/SIU-Sirocco-2026/sirocco-core/blob/main/docs/CONNECT-AN-APPLICATION.md) trong phiên bản tích hợp đã bàn giao. Đường dẫn trên main có thể chưa có khi nhánh đang phát triển.
+Quy trình cấp client và kiểm hợp đồng dùng [hướng dẫn Core](https://github.com/SIU-Sirocco-2026/sirocco-core/blob/v0.2.1/docs/CONNECT-AN-APPLICATION.md) tại phiên bản tích hợp `v0.2.1`.
 
 Tạo file cấu hình riêng ngoài Git, dùng mẫu `server.env.example`. Đặt quyền đọc chỉ cho tài khoản vận hành. Các lệnh dưới đây chạy từ root EcoTrack; thay `/private/ecotrack.env` bằng đường dẫn thật. Node đọc token từ môi trường, không đặt giá trị token vào tham số lệnh.
 
@@ -115,7 +115,7 @@ node --env-file=/private/ecotrack.env integrations/sirocco/cli.js retry EVENT_ID
 node --env-file=/private/ecotrack.env integrations/sirocco/cli.js drain
 ```
 
-Lệnh `retry` giữ payload/ID cũ, không vượt quyền Core hoặc đổi nội dung tệp. Với lỗi hoàn tất task, gọi lại `complete` cùng quyết định để replay/đối soát, hoặc `reconcile` nếu journal đã applied. Khi dữ liệu nguồn thay đổi, tạo revision mới thay vì sửa intent đã gửi.
+Lệnh `retry` giữ payload/ID cũ, không vượt quyền Core hoặc đổi nội dung tệp. Với lỗi hoàn tất task của quy trình v1, gọi lại `complete` cùng quyết định để replay/đối soát, hoặc `reconcile` nếu journal đã applied; hồ sơ `reviewVersion: 2` từ chối `complete` bằng mã `OUTBOX_REVIEW_V2_USE_REVIEW_ACTION` và xử lý qua màn hình `/sirocco/review` hoặc `review-action`. Khi dữ liệu nguồn thay đổi, tạo revision mới thay vì sửa intent đã gửi.
 
 ## Lưu một trang lịch sử để đối chiếu ngoại tuyến
 

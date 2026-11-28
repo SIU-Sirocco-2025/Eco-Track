@@ -143,6 +143,7 @@ async function reconcileCompletion(collection, client, id) {
 async function complete(collection, client, id, actor, decision) {
   let item = await collection.findOne({ _id: id });
   if (!item || !['active', 'verified', 'rejected'].includes(item.status) || !item.steps.processId) fail('OUTBOX_NOT_ACTIVE');
+  if (item.reviewVersion === 2) fail('OUTBOX_REVIEW_V2_USE_REVIEW_ACTION');
   if (actor !== item.reviewer || !['verified', 'rejected'].includes(decision)) fail('OUTBOX_REVIEWER_INVALID');
   if (!item.completion) {
     const tasks = await client.workflow({ operation: 'tasks.list', processId: item.steps.processId });

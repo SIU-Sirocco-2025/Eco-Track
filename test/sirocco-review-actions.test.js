@@ -28,3 +28,28 @@ test('vòng bổ sung chuyển về đúng người, không được dùng thao 
   assert.equal(actionIntent(item, supplement, { ...input, action: 'submit_supplement' }).nextTask, 'review');
   assert.throws(() => actionIntent(item, supplement, input), { code: 'REVIEW_ACTION_INVALID' });
 });
+test('outbox.complete từ chối hồ sơ review-v2 trước khi ghi completion hoặc gọi Core', async () => {
+  const { complete } = require('../integrations/sirocco/outbox');
+  let updated = 0;
+  let workflowCalls = 0;
+  const collection = {
+    async findOne() {
+      return {
+        _id: 'v2-case',
+        reviewVersion: 2,
+        status: 'active',
+        reviewer: 'reviewer',
+        steps: { processId: 'proc-v2' },
+        operations: { complete: 'op-v2' },
+      };
+    },
+    async updateOne() { updated++; },
+  };
+  const client = { async workflow() { workflowCalls++; } };
+  await assert.rejects(
+    () => complete(collection, client, 'v2-case', 'reviewer', 'verified'),
+    { code: 'OUTBOX_REVIEW_V2_USE_REVIEW_ACTION' },
+  );
+  assert.equal(updated, 0);
+  assert.equal(workflowCalls, 0);
+});

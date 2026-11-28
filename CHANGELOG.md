@@ -1,7 +1,15 @@
 # CHANGELOG
 
-## Chưa phát hành
+## [v2.0.0](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0) - 2026-11-28
 
+### Added
+
+- Hợp nhất luồng xác minh số đo PM2.5 (`review-v2`, chứng cứ nguồn, SSO OIDC và lưu trữ/đối chiếu quyết định theo phiên bản bản ghi) kết nối [Sirocco Core v0.2.1](https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.1).
+- Bổ sung workflow GitHub Actions CI (`.github/workflows/ci.yml`) kiểm cú pháp và bộ unit test `test/sirocco-*.test.js`.
+
+### Fixed
+
+- Hàm `complete()` trong `integrations/sirocco/outbox.js` kiểm tra và từ chối hồ sơ `reviewVersion === 2` với mã `OUTBOX_REVIEW_V2_USE_REVIEW_ACTION` trước khi ghi trường `completion` hay gọi Core (`ERR-05`).
 - Hướng dẫn kết nối Sirocco dùng BPMN xác minh và bổ sung chứng cứ. `install-review` trả đúng tên biến cài đặt cho phiên bản này.
 - Lệnh `check` xác định dịch vụ Core gặp lỗi nếu Core hỗ trợ kiểm từng dịch vụ. Các bản connector v2 cũ tiếp tục dùng kiểm tra gộp.
 - Trang so sánh phân biệt thời điểm đóng và thứ tự Core lưu, bỏ phép tính với hai đơn vị khác nhau và báo khi EcoTrack chưa xác nhận lưu.
