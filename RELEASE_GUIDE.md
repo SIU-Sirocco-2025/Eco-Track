@@ -17,8 +17,8 @@ Tài liệu hướng dẫn phát hành phiên bản mới theo chuẩn mã ngu�
   - Client: bản đồ AQI, dashboard, docs API
   - Admin: thống kê AQI/Thời tiết, export CSV/JSON
 - Cron/scripts dữ liệu:
-  - `node scripts/fetch-and-save.js`
-  - `node scripts/fetch-openaq-hours.js`
+  - [scripts/fetch-openaq-hours.js](scripts/fetch-openaq-hours.js)
+  - [scripts/sync-openaq-to-districts.js](scripts/sync-openaq-to-districts.js)
 - Kiểm tra phụ thuộc Python cho mô-đun dự đoán:
   - [`helpers.checkPythonDeps.ensurePythonDependencies`](helpers/checkPythonDeps.js)
   - Chạy thử `predict_from_json.py` qua [`helpers.pythonRunner.runPythonScriptWithStdin`](helpers/pythonRunner.js)
@@ -40,8 +40,7 @@ Tài liệu hướng dẫn phát hành phiên bản mới theo chuẩn mã ngu�
    - Tùy chọn: đính kèm file export mẫu nếu cần
 
 ## 5) Checklist chức năng trọng yếu
-- Thu thập AQI AirVisual: [scripts/fetch-and-save.js](scripts/fetch-and-save.js)
-- Đồng bộ OpenAQ theo giờ: [scripts/fetch-openaq-hours.js](scripts/fetch-openaq-hours.js)
+- Đồng bộ OpenAQ theo giờ: [scripts/fetch-openaq-hours.js](scripts/fetch-openaq-hours.js) và [scripts/sync-openaq-to-districts.js](scripts/sync-openaq-to-districts.js)
 - Chuẩn hoá/tổng hợp AQI: [services/aqiSyncService.js](services/aqiSyncService.js)
 - API dự đoán 24h: [controllers/api/prediction.controller.js](controllers/api/prediction.controller.js), [predict_from_json.py](predict_from_json.py)
 - Dashboard Admin: [views/admin/pages/dashboard](views/admin/pages/dashboard)

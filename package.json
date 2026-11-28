@@ -17,18 +17,28 @@
     "seed:72h": "node scripts/seed-72h-data.js",
     "create-admin": "node scripts/create-admin.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "air-quality",
+    "aqi",
+    "openaq",
+    "lstm",
+    "ngsi-ld",
+    "fiware",
+    "sirocco-core",
+    "olp-2026",
+    "vietnam"
+  ],
+  "author": "SIU Sirocco",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/eco-track.git"
+    "url": "https://github.com/SIU-Sirocco-2025/Eco-Track.git"
   },
   "bugs": {
-    "url": "https://github.com/your-org/eco-track/issues"
+    "url": "https://github.com/SIU-Sirocco-2025/Eco-Track/issues"
   },
-  "homepage": "https://github.com/your-org/eco-track#readme",
-  "description": "",
+  "homepage": "https://github.com/SIU-Sirocco-2025/Eco-Track#readme",
+  "description": "Hệ thống theo dõi, dự báo chất lượng không khí TP.HCM (OpenAQ v3, LSTM 24h, NGSI-LD) và tích hợp xác minh nguồn PM2.5 qua Sirocco Core.",
   "dependencies": {
     "@digitalbazaar/http-client": "^4.2.0",
     "axios": "^1.13.2",

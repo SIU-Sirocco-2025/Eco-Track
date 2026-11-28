@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Eco-Track"
+message: "Nếu bạn sử dụng hoặc tham chiếu hệ thống Eco-Track trong nghiên cứu hoặc triển khai, vui lòng trích dẫn theo thông tin dưới đây."
+type: software
+authors:
+  - name: "SIU Sirocco"
+    affiliation: "Saigon International University (SIU)"
+repository-code: "https://github.com/SIU-Sirocco-2025/Eco-Track"
+url: "https://ecotrack.asia/"
+license: GPL-3.0-or-later
+version: "2.0.0"
+date-released: "2026-11-28"
+keywords:
+  - air-quality
+  - aqi
+  - openaq
+  - lstm
+  - ngsi-ld
+  - sirocco-core
+  - olp-2026

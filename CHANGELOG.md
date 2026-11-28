@@ -38,7 +38,7 @@
   - Giảm trùng lặp code khi gọi script dự đoán cho nhiều quận
 - Cập nhật tài liệu và ví dụ để phản ánh model dự đoán mới:
   - Điều chỉnh phần mô tả model/dataset dự đoán và ví dụ response trong docs API ([views/client/pages/docs/index.pug](views/client/pages/docs/index.pug))
-  - Cập nhật bảng evaluation/sample dataset cho phù hợp với độ phủ model mới ([evaluation_results.csv](evaluation_results.csv), [predict.csv](predict.csv))
+  - Cập nhật bảng evaluation/sample dataset cho phù hợp với độ phủ model mới ([evaluation_results.csv](evaluation_results.csv), `predict.csv`)
 
 ### Fixed
 - Xử lý tốt hơn các lỗi liên quan tới model:
@@ -82,7 +82,7 @@
   - Giảm trùng lặp và hỗn loạn khi sync nhiều bản ghi cùng `current.pollution.ts` bằng cách dùng tập timestamp đã sync trước đó ([services/aqiSyncService.js](services/aqiSyncService.js), [scripts/sync-openaq-to-districts.js](scripts/sync-openaq-to-districts.js))
 - Cải thiện script kiểm thử/quan sát dữ liệu:
   - `scripts/print-latest.js` in log gọn hơn, tập trung vào `current.pollution.ts` và `aqius`
-  - `scripts/check-latest-openaq.js` bổ sung log rõ ràng về các bản ghi gần nhất trong [`HCMCAirHour`](models/hcmcAirHour.model.js](models/hcmcAirHour.model.js)) ([scripts/print-latest.js](scripts/print-latest.js), [scripts/check-latest-openaq.js](scripts/check-latest-openaq.js))
+  - `scripts/check-latest-openaq.js` bổ sung log rõ ràng về các bản ghi gần nhất trong [`HCMCAirHour`](models/hcmcAirHour.model.js) ([scripts/print-latest.js](scripts/print-latest.js), [scripts/check-latest-openaq.js](scripts/check-latest-openaq.js))
 - Sửa một số lỗi hiển thị nhỏ trên bản đồ AQI: căn lề tooltip/popup, cập nhật thời gian đo mới nhất trên statusbar, đồng bộ màu badge với legend trong docs/dataset ([public/client/js/script.js](public/client/js/script.js), [public/client/css/style.css](public/client/css/style.css), [views/client/pages/docs/index.pug](views/client/pages/docs/index.pug), [views/client/pages/home/about.pug](views/client/pages/home/about.pug))
 
 ---

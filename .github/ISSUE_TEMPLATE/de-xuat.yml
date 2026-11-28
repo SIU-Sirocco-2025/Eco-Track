@@ -1,0 +1,22 @@
+name: Đề xuất tính năng Eco-Track
+description: Đề xuất cải tiến dữ liệu quan trắc, API NGSI-LD, dự báo hoặc luồng review-v2 với Sirocco Core.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề cần giải quyết
+      description: Mô tả tình huống thực tế và đối tượng sử dụng.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Giải pháp đề xuất
+      description: Hành vi mong muốn trên UI, API REST/NGSI-LD hoặc CLI tích hợp.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí kiểm tra
+      description: Cách kiểm thử hoặc xác nhận tính năng hoạt động đúng.

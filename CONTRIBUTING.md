@@ -33,9 +33,7 @@ Cảm ơn bạn đã quan tâm đến Eco-Track! Vui lòng tuân thủ các nguy
 - Biến môi trường cấu hình theo mục “⚙️ Biến Môi Trường (.env)” trong [README.md](README.md).
 - Chạy thử cục bộ:
   - `npm run dev` hoặc `npm start` (xem [package.json](package.json)).
-  - Tùy chọn: các cron scripts
-    - `node scripts/fetch-and-save.js`
-    - `node scripts/fetch-openaq-hours.js`
+  - Tùy chọn cron thu thập OpenAQ: `node scripts/fetch-openaq-hours.js` và `node scripts/sync-openaq-to-districts.js`
 - Python dependencies (cho mô-đun dự đoán):
   - Kiểm tra/cài đặt qua [`helpers.checkPythonDeps.ensurePythonDependencies`](helpers/checkPythonDeps.js).
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Báo lỗ hổng bảo mật (riêng tư)
+    url: https://github.com/SIU-Sirocco-2025/Eco-Track/blob/main/SECURITY.md
+    about: Dùng GitHub Security Advisories hoặc kênh riêng tư thay vì mở Issue công khai.
+  - name: Hướng dẫn tích hợp Sirocco Core
+    url: https://github.com/SIU-Sirocco-2025/Eco-Track/blob/main/integrations/sirocco/README.md
+    about: Kiểm tra cấu hình OIDC, MongoDB và workflow review-v2 trước khi gửi báo lỗi.

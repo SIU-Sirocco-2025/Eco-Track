@@ -1,0 +1,27 @@
+name: Báo lỗi Eco-Track
+description: Gửi thông tin giúp đội tái hiện lỗi ở bản đồ AQI, dự báo LSTM hoặc kết nối Sirocco Core.
+body:
+  - type: markdown
+    attributes:
+      value: Vui lòng che token, mật khẩu, URI MongoDB và khóa API trước khi gửi. Với lỗ hổng bảo mật, xem [SECURITY.md](https://github.com/SIU-Sirocco-2025/Eco-Track/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản / Commit SHA
+      description: Ví dụ `v2.0.0` hoặc mã SHA hiện tại.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Bước tái hiện
+      description: Ghi môi trường (Node.js, MongoDB, Python), endpoint hoặc lệnh đã chạy.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Kết quả mong đợi và thực tế
+      description: Đính kèm đoạn log đã che thông tin nhạy cảm nếu có.
+    validations:
+      required: true
