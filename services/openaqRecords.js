@@ -16,20 +16,30 @@ function aggregateByHour(records) {
   const buckets = new Map();
   for (const rec of records) {
     const c = rec.cleaned;
-    if (!c.from || !c.to) continue;
-    if (!buckets.has(c.from)) buckets.set(c.from, {
-      from: new Date(c.from), to: new Date(c.to),
-      window: { fromLocal: c.from, toLocal: c.to }, measurements: {}, raw: [], sourceRecords: [],
-    });
-    const bucket = buckets.get(c.from);
-    if (!bucket.measurements[c.parameter]) bucket.measurements[c.parameter] = c;
-    bucket.raw.push(rec.raw);
-    bucket.sourceRecords.push({
-      sensorId: rec.sensorId, raw: rec.raw, collectedAt: rec.collectedAt,
-      sourceEndpoint: rec.sourceEndpoint,
-      provider: rec.provider || 'openaq', mode: rec.mode || 'observed',
-    });
+    const start = Date.parse(c.from), end = Date.parse(c.to);
+    const collected = Date.parse(rec.collectedAt);
+    if (end - start !== 3600000 || !Number.isFinite(collected) || end > collected ||
+        !Number.isFinite(c.value) || !c.unit || c.parameter === 'unknown') continue;
+    if (!buckets.has(start)) buckets.set(start, new Map());
+    const sensors = buckets.get(start);
+    const key = JSON.stringify([rec.provider, rec.mode, rec.sensorId, c.parameter]);
+    const prior = sensors.get(key);
+    if (!prior || collected >= Date.parse(prior.collectedAt)) sensors.set(key, rec);
   }
-  return [...buckets.values()];
+  return Array.from(buckets.values(), sensors => {
+    const sources = [...sensors.values()];
+    const { from, to } = sources[0].cleaned;
+    const measurements = {};
+    for (const { cleaned } of sources) {
+      if (!Object.hasOwn(measurements, cleaned.parameter)) measurements[cleaned.parameter] = cleaned;
+    }
+    return {
+      from: new Date(from), to: new Date(to), window: { fromLocal: from, toLocal: to }, measurements,
+      raw: sources.map(rec => rec.raw),
+      sourceRecords: sources.map(({sensorId, raw, collectedAt, sourceEndpoint, provider, mode}) => ({
+        sensorId, raw, collectedAt, sourceEndpoint, provider: provider || 'openaq', mode: mode || 'observed',
+      })),
+    };
+  });
 }
 module.exports = { cleanRecord, aggregateByHour };
