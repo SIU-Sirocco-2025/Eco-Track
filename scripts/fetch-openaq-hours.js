@@ -9,7 +9,7 @@
 const axios = require('axios');
 const cron = require('node-cron');
 require('dotenv').config();
-const moment = require('moment');
+const { storeHour } = require('../services/openaqHourStore');
 
 const database = require('../config/database');
 database.connect();
@@ -61,15 +61,6 @@ async function fetchSensorHours(sensorId, fromUtcISO, toUtcISO) {
   return results.map(r => ({ sensorId, raw: r, cleaned: cleanRecord(r), collectedAt, sourceEndpoint, provider: 'openaq', mode: 'observed' }));
 }
 
-async function getFetchStart(now) {
-  const oldest = new Date(now.getTime() - 100 * 60 * 60 * 1000);
-  const last = await HCMCAirHour.findOne({
-    to: { $gte: oldest, $lt: now },
-    sourceRecords: { $elemMatch: { provider: 'openaq', mode: 'observed' } },
-  }).sort({ to: -1 }).lean();
-  return last?.to ?? oldest;
-}
-
 // Chạy một lượt
 async function runOnce() {
   if (isRunning) {
@@ -87,7 +78,8 @@ async function runOnce() {
     }
 
     const now = new Date();
-    const fromUtcISO = (await getFetchStart(now)).toISOString();
+    // Đọc lại 96 giờ trọn trong giới hạn 100 kết quả để nhận số đo đến muộn từng sensor.
+    const fromUtcISO = new Date(Math.floor(now.getTime()/3600000)*3600000 - 96*3600000).toISOString();
     const nowUtcISO = now.toISOString();
 
     console.log(`[INFO] Fetch hours từ ${fromUtcISO} -> ${nowUtcISO}`);
@@ -111,12 +103,7 @@ async function runOnce() {
 
     const hourDocs = aggregateByHour(allRecords);
     for (const doc of hourDocs) {
-      // Upsert theo to (UTC) để tránh trùng
-      const savedHour = await HCMCAirHour.findOneAndUpdate(
-        { to: doc.to },
-        { ...doc, ...(process.env.SIROCCO_REVIEW_RULE ? { sourceReviewPending: true } : {}) },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
-      );
+      await storeHour(HCMCAirHour, doc, Boolean(process.env.SIROCCO_REVIEW_RULE));
       if (process.env.SIROCCO_REVIEW_RULE) {
         await require('../integrations/sirocco/review-rules').replayPendingReviews(HCMCAirHour.db.db, process.env);
       }

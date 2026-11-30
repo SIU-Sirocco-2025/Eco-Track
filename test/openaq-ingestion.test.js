@@ -25,3 +25,20 @@ test('Loại giờ chưa kết thúc tại thời điểm thu và số đo thi�
   assert.equal(hours.length, 1);
   assert.equal(hours[0].to.toISOString(), '2026-11-29T02:00:00.000Z');
 });
+
+test('Một lần lấy bù giữ các sensor đã lưu, giờ thu gốc và dữ liệu cũ chưa có nguồn', () => {
+  const { mergeHour } = require('../services/openaqHourStore');
+  const first = sample('2026-11-30T02:00:00Z', '2026-11-30T03:00:00Z');
+  const incoming = { ...first, sensorId: 456 };
+  const [stored] = aggregateByHour([first]);
+  const historical = { parameter: 'pm10', value: 22 };
+  stored.raw.push(historical);
+  stored.measurements.pm10 = historical;
+  const [partial] = aggregateByHour([incoming]);
+  const merged = mergeHour(stored, partial);
+  assert.equal(merged.raw.length, 3);
+  assert.deepEqual(merged.sourceRecords.map(r => r.sensorId), [123, 456]);
+  assert.equal(merged.measurements.pm10.value, 22);
+  const [repeat] = aggregateByHour([{ ...first, collectedAt: '2026-11-30T05:00:00Z' }]);
+  assert.deepEqual(mergeHour(merged, repeat), merged);
+});
