@@ -31,6 +31,11 @@ module.exports.validateEnv = function validateEnv() {
   };
 
   info('Validating environment variables...');
+  if (process.env.NODE_ENV === 'production') {
+    const missing = ['MONGODB_URL', 'SESSION_SECRET'].filter(k => !process.env[k]?.trim());
+    if (process.env.SESSION_SECRET?.trim() === 'change_this_secret') missing.push('SESSION_SECRET');
+    if (missing.length) throw new Error('Cấu hình production thiếu hoặc dùng giá trị mặc định: ' + missing.join(', '));
+  }
 
   // Required checks
   required.forEach((key) => {
