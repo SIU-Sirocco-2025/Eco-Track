@@ -6,7 +6,7 @@
 // Eco-Track is distributed WITHOUT ANY WARRANTY; see LICENSE for details.
 // See LICENSE in the project root for full license text.
 const User = require('../../models/user.model');
-const md5 = require('md5');
+const { hashPassword } = require('../../helpers/password');
 
 async function index(req, res) {
   try {
@@ -20,7 +20,7 @@ async function index(req, res) {
 
 async function getList(req, res) {
   try {
-    const users = await User.find({}, '-password').lean().exec();
+    const users = await User.find({}, '-password -token -tokenUser -apiKey').lean().exec();
     res.json({ success: true, users });
   } catch (err) {
     res.json({ success: false, message: err.message });
@@ -43,12 +43,12 @@ async function create(req, res) {
     const user = new User({ 
       username, 
       email, 
-      password: md5(password),
+      password: await hashPassword(password),
       role: role || 'user'
     });
     await user.save();
     
-    res.json({ success: true, message: 'Tạo user thành công', user });
+    res.json({ success: true, message: 'Tạo user thành công', id: user._id });
   } catch (err) {
     res.json({ success: false, message: err.message });
   }
@@ -57,11 +57,11 @@ async function create(req, res) {
 async function resetPassword(req, res) {
   try {
     const { id } = req.params;
-    const defaultPassword = '123456';
+    const temporaryPassword = require('node:crypto').randomBytes(24).toString('base64url');
     
     const user = await User.findByIdAndUpdate(
       id,
-      { password: md5(defaultPassword) },
+      { password: await hashPassword(temporaryPassword) },
       { new: true }
     ).lean().exec();
 
@@ -69,7 +69,7 @@ async function resetPassword(req, res) {
       return res.json({ success: false, message: 'User không tồn tại' });
     }
 
-    res.json({ success: true, message: 'Reset password thành công. Mật khẩu mới: 123456', user });
+    res.set('Cache-Control', 'no-store').json({ success: true, message: 'Đã đặt mật khẩu mới', temporaryPassword });
   } catch (err) {
     res.json({ success: false, message: err.message });
   }

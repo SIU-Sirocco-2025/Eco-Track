@@ -46,12 +46,18 @@ if (process.env.SIROCCO_OIDC_ISSUER) {
     app.use('/sirocco/review', createReviewRouter(process.env));
     app.locals.siroccoReviewEnabled = true;
 }
-app.use(cookieParser('afasdhgwerw'));
+app.use(cookieParser());
+const production = process.env.NODE_ENV === 'production';
+if (production) app.set('trust proxy', process.env.ECOTRACK_TRUSTED_PROXY || 'loopback');
 app.use(session({
   secret: process.env.SESSION_SECRET || 'change_this_secret', 
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 15 * 60 * 1000 }
+  ...(process.env.MONGODB_URL ? { store: require('connect-mongo').MongoStore.create({
+    clientPromise: require('mongoose').connection.asPromise().then(connection => connection.getClient()),
+    collectionName: 'web_sessions'
+  }) } : {}),
+  cookie: { maxAge: 15 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: production }
 }));
 app.use(flash());
 

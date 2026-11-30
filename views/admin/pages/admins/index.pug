@@ -200,7 +200,7 @@ block main
 
             if (
                 !confirm(
-                    `Bạn chắc chắn muốn reset password cho admin ${fullName}?\nMật khẩu mới sẽ là: 123456`
+                    `Bạn chắc chắn muốn reset password cho admin ${fullName}?`
                 )
             ) {
                 return;
@@ -218,7 +218,7 @@ block main
                 const data = await r.json();
 
                 if (data?.success) {
-                    alert('Reset password thành công!\nMật khẩu mới: 123456');
+                    alert('Mật khẩu mới, hãy bàn giao qua kênh riêng: ' + data.temporaryPassword);
                     loadAdmins();
                 } else {
                     alert('Lỗi: ' + (data?.message || 'Không xác định'));

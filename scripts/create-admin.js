@@ -9,16 +9,16 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Account = require('../models/account.model');
-const md5 = require('md5');
+const { hashPassword } = require('../helpers/password');
 
 async function createAdmin() {
     try {
+        const email = process.env.ECOTRACK_BOOTSTRAP_ADMIN_EMAIL?.trim();
+        const password = process.env.ECOTRACK_BOOTSTRAP_ADMIN_PASSWORD;
+        if (!email?.includes('@') || !password || password.length < 16) {
+            throw new Error('Cần email quản trị và mật khẩu riêng từ 16 ký tự.');
+        }
         await mongoose.connect(process.env.MONGODB_URL);
-        console.log('✓ Connected to database');
-
-        const email = 'admin@ecotrack.com';
-        const password = 'admin123'; // Đổi mật khẩu này
-
         // Kiểm tra đã tồn tại chưa
         const existingAdmin = await Account.findOne({ email });
         if (existingAdmin) {
@@ -30,7 +30,7 @@ async function createAdmin() {
         const admin = new Account({
             fullName: 'Administrator',
             email: email,
-            password: md5(password),
+            password: await hashPassword(password),
             role: 'admin',
             status: 'active'
         });
@@ -38,12 +38,11 @@ async function createAdmin() {
         await admin.save();
         console.log('✓ Admin account created successfully!');
         console.log(`  Email: ${email}`);
-        console.log(`  Password: ${password}`);
         console.log('\n⚠️  PLEASE CHANGE THE PASSWORD AFTER FIRST LOGIN!');
 
         process.exit(0);
     } catch (error) {
-        console.error('✗ Error:', error);
+        console.error('Khởi tạo quản trị thất bại. Kiểm thông tin khởi tạo, kết nối và quyền database.');
         process.exit(1);
     }
 }

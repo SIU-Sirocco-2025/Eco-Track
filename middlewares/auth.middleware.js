@@ -12,7 +12,13 @@ module.exports.injectUser = (req, res, next) => {
   next();
 };
 
-module.exports.ensureAuth = (req, res, next) => {
+module.exports.ensureAuth = async (req, res, next) => {
+  if (req.session?.user) {
+    try {
+      const active = await User.exists({ _id: req.session.user._id, deleted: false, status: 'active' });
+      if (!active) { delete req.session.user; delete req.session.passport; }
+    } catch (error) { return next(error); }
+  }
   if (!req.session?.user) {
     req.flash('error', 'Vui lòng đăng nhập trước!');
     return res.redirect('/auth/login');

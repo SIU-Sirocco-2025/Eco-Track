@@ -287,7 +287,7 @@ block main
         }
 
         function resetUserPassword(id, fullName) {
-            if (confirm(`Bạn chắc chắn muốn reset password cho user ${fullName}?\nMật khẩu mới sẽ là: 123456`)) {
+            if (confirm(`Bạn chắc chắn muốn reset password cho user ${fullName}?`)) {
                 fetch(`/admin/user/api/reset-password/${id}`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' }
@@ -295,7 +295,7 @@ block main
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Reset password thành công!\nMật khẩu mới: 123456');
+                        alert('Mật khẩu mới, hãy bàn giao qua kênh riêng: ' + data.temporaryPassword);
                         loadUsers();
                     } else {
                         alert('Lỗi: ' + data.message);

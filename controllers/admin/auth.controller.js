@@ -6,7 +6,7 @@
 // Eco-Track is distributed WITHOUT ANY WARRANTY; see LICENSE for details.
 // See LICENSE in the project root for full license text.
 const Account = require('../../models/account.model');
-const md5 = require('md5');
+const { verifyPassword, upgradePassword } = require('../../helpers/password');
 
 // [GET] /admin/auth/login
 module.exports.login = (req, res) => {
@@ -43,7 +43,7 @@ module.exports.loginPost = async (req, res) => {
         }
 
         // Kiểm tra mật khẩu
-        if (account.password !== md5(password)) {
+        if (!(await verifyPassword(password, account.password))) {
             req.flash('error', 'Mật khẩu không đúng!');
             return res.redirect(req.app.locals.prefixAdmin + '/auth/login');
         }
@@ -54,6 +54,10 @@ module.exports.loginPost = async (req, res) => {
             return res.redirect(req.app.locals.prefixAdmin + '/auth/login');
         }
 
+        if (!(await upgradePassword(Account, account, password))) {
+            req.flash('error', 'Thông tin đăng nhập vừa thay đổi.');
+            return res.redirect(req.app.locals.prefixAdmin + '/auth/login');
+        }
         // Lưu vào session
         req.session.adminUser = {
             _id: account._id,

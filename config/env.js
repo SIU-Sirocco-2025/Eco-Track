@@ -62,7 +62,7 @@ module.exports.validateEnv = function validateEnv() {
   }
 
   // SMTP
-  const hasSMTP = optional.SMTP.every(k => !!process.env[k]);
+  const hasSMTP = Boolean(process.env.SMTP_HOST && process.env.SMTP_FROM) || optional.SMTP.every(k => !!process.env[k]);
   if (!hasSMTP) {
     warn('SMTP not fully configured. OTP/email features will be disabled.');
   }

@@ -5,7 +5,14 @@
 // the Free Software Foundation, either version 3 of the License.
 // Eco-Track is distributed WITHOUT ANY WARRANTY; see LICENSE for details.
 // See LICENSE in the project root for full license text.
-module.exports.requireAuth = (req, res, next) => {
+const Account = require('../models/account.model');
+module.exports.requireAuth = async (req, res, next) => {
+    if (req.session?.adminUser) {
+        try {
+            const active = await Account.exists({ _id: req.session.adminUser._id, deleted: false, status: 'active' });
+            if (!active) delete req.session.adminUser;
+        } catch (error) { return next(error); }
+    }
     if (!req.session?.adminUser) {
         req.flash('error', 'Vui lòng đăng nhập để tiếp tục!');
         return res.redirect(req.app.locals.prefixAdmin + '/auth/login');

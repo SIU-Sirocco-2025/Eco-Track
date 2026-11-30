@@ -44,33 +44,27 @@ if (googleOAuthEnabled) {
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        // Kiểm tra user đã tồn tại
-        let user = await User.findOne({ 
-          $or: [
-            { googleId: profile.id },
-            { email: profile.emails[0].value }
-          ],
-          deleted: false 
-        });
-
-        if (user) {
-          // Cập nhật googleId nếu chưa có
-          if (!user.googleId) {
-            user = await User.findByIdAndUpdate(
-              user._id,
-              { googleId: profile.id, authProvider: 'google' },
-              { new: true }
+        const email = profile.emails?.find(entry => entry.verified === true)?.value;
+        if (!profile.id || !email) return done(null, false);
+        let user = await User.findOne({ googleId: profile.id });
+        if (!user) {
+          user = await User.findOne({ email });
+          if (user && !user.googleId && !user.deleted && user.status === 'active') {
+            user = await User.findOneAndUpdate(
+              { _id: user._id, deleted: false, status: 'active', googleId: { $in: [null, profile.id] } },
+              { googleId: profile.id, authProvider: 'google' }, { new: true }
             );
+            if (!user) return done(null, false);
           }
-          return done(null, user);
         }
+        if (user) return done(null, !user.deleted && user.status === 'active' && user.googleId === profile.id ? user : false);
 
         // Tạo user mới - KHÔNG CÓ PASSWORD
         const newUser = await new User({
           googleId: profile.id,
-          email: profile.emails[0].value,
+          email,
           fullName: profile.displayName,
-          avatar: profile.photos[0]?.value,
+          avatar: profile.photos?.[0]?.value,
           authProvider: 'google',
           status: 'active'
           // Không set password ở đây

@@ -16,11 +16,11 @@ const userSchema = new mongoose.Schema({
     avatar: String,
     tokenUser: {
         type: String,
-        default: generate.generaterandomString(32)
+        default: () => generate.generaterandomString(32)
     },
     apiKey: {
         type: String,
-        default: generate.generaterandomString(64)
+        default: () => generate.generaterandomString(64)
     },
     authProvider: {
         type: String,

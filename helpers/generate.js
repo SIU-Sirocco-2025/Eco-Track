@@ -5,11 +5,12 @@
 // the Free Software Foundation, either version 3 of the License.
 // Eco-Track is distributed WITHOUT ANY WARRANTY; see LICENSE for details.
 // See LICENSE in the project root for full license text.
+const { randomInt } = require('node:crypto');
 module.exports.generaterandomString = (length) => {
     const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let result = '';
     for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * charset.length);
+        const randomIndex = randomInt(charset.length);
         result += charset[randomIndex];
     }
     return result;
@@ -19,7 +20,7 @@ module.exports.generaterandomNumber = (length) => {
     const charset = '0123456789';
     let result = '';
     for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * charset.length);
+        const randomIndex = randomInt(charset.length);
         result += charset[randomIndex];
     }
     return result;

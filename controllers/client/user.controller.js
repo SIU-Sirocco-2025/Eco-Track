@@ -10,7 +10,7 @@ const Otp = require('../../models/otp.model');
 const generate = require('../../helpers/generate');
 const sendMailHelper = require('../../helpers/sendMail');
 const { passport, googleOAuthEnabled } = require('../../config/passport');
-const md5 = require('md5')
+const { hashPassword, verifyPassword, upgradePassword } = require('../../helpers/password');
 // [GET] /login
 module.exports.login = (req, res) => {
   res.render('client/pages/auth/login.pug', { title: 'Đăng nhập', googleOAuthEnabled });
@@ -65,7 +65,7 @@ module.exports.registerPost = async (req, res) => {
     const newUser = new User({
       fullName: fullName,
       email: email,
-      password: md5(password)
+      password: await hashPassword(password)
     });
 
     await newUser.save();
@@ -103,7 +103,7 @@ module.exports.loginPost = async (req, res) => {
       return res.redirect(req.get('Referrer') || '/auth/login');
     }
 
-    if (user.password !== md5(password)) {
+    if (!(await verifyPassword(password, user.password))) {
       req.flash('error', 'Mật khẩu không đúng!');
       return res.redirect(req.get('Referrer') || '/auth/login');
     }
@@ -114,6 +114,10 @@ module.exports.loginPost = async (req, res) => {
       return res.redirect(req.get('Referrer') || '/auth/login');
     }
 
+        if (!(await upgradePassword(User, user, password))) {
+            req.flash('error', 'Thông tin đăng nhập vừa thay đổi.');
+            return res.redirect('/auth/login');
+        }
     // Lưu thông tin cơ bản vào session
     req.session.user = {
       _id: user._id,
@@ -230,7 +234,7 @@ module.exports.updatePassword = async (req, res) => {
         req.flash('error', 'Vui lòng nhập mật khẩu hiện tại!');
         return res.redirect('/auth/settings');
       }
-      if (user.password !== md5(currentPassword)) {
+      if (!(await verifyPassword(currentPassword, user.password))) {
         req.flash('error', 'Mật khẩu hiện tại không đúng!');
         return res.redirect('/auth/settings');
       }
@@ -251,7 +255,7 @@ module.exports.updatePassword = async (req, res) => {
     }
 
     // Cập nhật mật khẩu và đổi authProvider về 'local' nếu cần
-    const updateData = { password: md5(newPassword) };
+    const updateData = { password: await hashPassword(newPassword) };
     if (user.googleId && !hasPassword) {
       // User đăng nhập bằng Google và đang tạo password lần đầu
       updateData.authProvider = 'local'; // Cho phép dùng cả 2 phương thức
@@ -422,7 +426,7 @@ module.exports.verifyOtpAndReset = async (req, res) => {
         : res.redirect('/auth/forgot-password');
     }
 
-    await User.findByIdAndUpdate(user._id, { password: md5(password) });
+    await User.findByIdAndUpdate(user._id, { password: await hashPassword(password) });
     await Otp.deleteOne({ _id: otpDoc._id }).catch(() => { });
 
     if (isJson) return res.json({ success: true, message: 'Đổi mật khẩu thành công' });
