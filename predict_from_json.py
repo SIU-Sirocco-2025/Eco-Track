@@ -8,6 +8,7 @@ from sklearn.preprocessing import MinMaxScaler
 import os
 import sys
 import argparse
+from datetime import datetime, timedelta, timezone
 from io import StringIO
 
 # ============================================================================
@@ -162,8 +163,7 @@ def main():
         predictions = predict_24h(model, input_data, scaler_X, scaler_Y)
         
         # Tạo output JSON
-        from datetime import datetime, timedelta
-        current_time = datetime.now()
+        current_time = datetime.now(timezone.utc)
         
         result = {
             "success": True,

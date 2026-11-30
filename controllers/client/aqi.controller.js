@@ -93,12 +93,13 @@ module.exports.history = async (req, res) => {
 
 module.exports.latestPoints = async (req, res) => {
   try {
+    const now = new Date();
     const entries = Object.entries(models).filter(([k]) => k.endsWith('Reading'));
     const features = [];
     let idx = 0;
     for (const [modelName, Model] of entries) {
       const doc = await Model.findOne({
-          'current.pollution.ts': { $exists: true },
+          'current.pollution.ts': { $lte: now },
           'current.pollution.aqius': { $ne: null }   // bỏ bản ghi AQI null
         })
         .sort({ 'current.pollution.ts': -1 })
@@ -140,7 +141,7 @@ module.exports.latestPoints = async (req, res) => {
 // [GET] /aqi/hour-latest
 module.exports.latestCityHour = async (req, res) => {
   try {
-    const doc = await models.HCMCAirHour.findOne()
+    const doc = await models.HCMCAirHour.findOne({ to: { $lte: new Date() } })
       .sort({ to: -1 })
       .lean();
     if (!doc) {
@@ -172,7 +173,7 @@ module.exports.latestCityReading = async (req, res) => {
   try {
     const doc = await models.HCMCReading
       .findOne({
-        'current.pollution.ts': { $exists: true },
+        'current.pollution.ts': { $lte: new Date() },
         'current.pollution.aqius': { $ne: null }   // chỉ lấy bản có AQI
       })
       .sort({ 'current.pollution.ts': -1 })
@@ -250,10 +251,11 @@ module.exports.byDateTime = async (req, res) => {
 // [GET] /aqi/compare - So sánh AQI giữa tất cả các quận
 module.exports.compareDistricts = async (req, res) => {
   try {
+    const now = new Date();
     const comparisons = [];
     
     for (const [cityKey, Model] of Object.entries(CITY_MODEL_MAP)) {
-      const doc = await Model.findOne({ 'current.pollution.ts': { $exists: true } })
+      const doc = await Model.findOne({ 'current.pollution.ts': { $lte: now } })
         .sort({ 'current.pollution.ts': -1 })
         .select('city current.pollution.aqius current.pollution.ts current.weather')
         .lean();

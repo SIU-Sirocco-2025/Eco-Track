@@ -10,13 +10,14 @@ const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/user.model');
 
 // Kiểm tra biến môi trường
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
-const GOOGLE_CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL || 'http://localhost:3000/auth/google/callback';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID?.trim();
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET?.trim();
+const GOOGLE_CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL?.trim() ||
+  (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:3000/auth/google/callback');
+const googleOAuthEnabled = Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET && GOOGLE_CALLBACK_URL);
 
-if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
-  console.warn('⚠️  WARNING: Google OAuth credentials not configured!');
-  console.warn('⚠️  Please set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env');
+if (!googleOAuthEnabled) {
+  console.warn('Google OAuth chưa cấu hình. Kiểm tra GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET và GOOGLE_CALLBACK_URL.');
 } else {
   console.log('✓ Google OAuth configured');
 }
@@ -34,11 +35,12 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
-if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
+if (googleOAuthEnabled) {
   passport.use(new GoogleStrategy({
       clientID: GOOGLE_CLIENT_ID,
       clientSecret: GOOGLE_CLIENT_SECRET,
-      callbackURL: GOOGLE_CALLBACK_URL
+      callbackURL: GOOGLE_CALLBACK_URL,
+      state: true,
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -82,4 +84,4 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
   ));
 }
 
-module.exports = passport;
+module.exports = { passport, googleOAuthEnabled };

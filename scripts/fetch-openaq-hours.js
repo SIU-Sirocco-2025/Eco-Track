@@ -61,12 +61,13 @@ async function fetchSensorHours(sensorId, fromUtcISO, toUtcISO) {
   return results.map(r => ({ sensorId, raw: r, cleaned: cleanRecord(r), collectedAt, sourceEndpoint, provider: 'openaq', mode: 'observed' }));
 }
 
-// Lấy mốc bắt đầu (last saved hour)
-async function getLastHourStart() {
-  const last = await HCMCAirHour.findOne().sort({ to: -1 }).lean();
-  if (last) return last.to; // Date UTC
-  // Nếu chưa có dữ liệu: lùi 100 giờ để backfill nhẹ
-  return new Date(Date.now() -100 * 60 * 60 * 1000);
+async function getFetchStart(now) {
+  const oldest = new Date(now.getTime() - 100 * 60 * 60 * 1000);
+  const last = await HCMCAirHour.findOne({
+    to: { $gte: oldest, $lt: now },
+    sourceRecords: { $elemMatch: { provider: 'openaq', mode: 'observed' } },
+  }).sort({ to: -1 }).lean();
+  return last?.to ?? oldest;
 }
 
 // Chạy một lượt
@@ -85,10 +86,9 @@ async function runOnce() {
       return;
     }
 
-    const lastFrom = await getLastHourStart(); // Date
-    // datetime_from gửi lên: lastFrom UTC ISO
-    const fromUtcISO = new Date(lastFrom).toISOString();
-    const nowUtcISO = new Date().toISOString();
+    const now = new Date();
+    const fromUtcISO = (await getFetchStart(now)).toISOString();
+    const nowUtcISO = now.toISOString();
 
     console.log(`[INFO] Fetch hours từ ${fromUtcISO} -> ${nowUtcISO}`);
 

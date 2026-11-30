@@ -11,7 +11,7 @@ require('dotenv').config();
 
 const { validateEnv } = require('./config/env');
 validateEnv();
-const passport = require('./config/passport'); 
+const { passport } = require('./config/passport');
 // database connection
 const database = require('./config/database')
 database.connect();
@@ -51,7 +51,7 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'change_this_secret', 
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 60000 }
+  cookie: { maxAge: 15 * 60 * 1000 }
 }));
 app.use(flash());
 

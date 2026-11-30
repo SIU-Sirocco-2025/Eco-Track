@@ -8,14 +8,20 @@
 const express = require('express');
 const router = express.Router();
 const controller = require('../../controllers/client/user.controller');
+const { googleOAuthEnabled } = require('../../config/passport');
 const { ensureAuth } = require('../../middlewares/auth.middleware');
 router.get('/login', controller.login);
 
 router.post('/login', controller.loginPost);
 
-// Google OAuth routes
-router.get('/google', controller.googleAuth);
-router.get('/google/callback', controller.googleAuthCallback);
+function requireGoogleOAuth(req, res, next) {
+    if (googleOAuthEnabled) return next();
+    req.flash('error', 'Đăng nhập Google hiện chưa được bật.');
+    return res.redirect('/auth/login');
+}
+
+router.get('/google', requireGoogleOAuth, controller.googleAuth);
+router.get('/google/callback', requireGoogleOAuth, controller.googleAuthCallback);
 
 
 router.get('/register', controller.register);

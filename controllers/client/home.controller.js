@@ -10,7 +10,7 @@ const models = require('../../models');
 module.exports.index = async (req, res) => {
     try {
         const latestCity = await models.HCMCReading
-            .findOne()
+            .findOne({ 'current.pollution.ts': { $lte: new Date() } })
             .sort({ 'current.pollution.ts': -1 })
             .lean();
 

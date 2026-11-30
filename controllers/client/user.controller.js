@@ -9,15 +9,15 @@ const User = require('../../models/user.model');
 const Otp = require('../../models/otp.model');
 const generate = require('../../helpers/generate');
 const sendMailHelper = require('../../helpers/sendMail');
-const passport = require('passport');
+const { passport, googleOAuthEnabled } = require('../../config/passport');
 const md5 = require('md5')
 // [GET] /login
 module.exports.login = (req, res) => {
-  res.render('client/pages/auth/login.pug', { title: 'Đăng nhập' });
+  res.render('client/pages/auth/login.pug', { title: 'Đăng nhập', googleOAuthEnabled });
 }
 // [GET] /register
 module.exports.register = (req, res) => {
-  res.render('client/pages/auth/register.pug', { title: 'Đăng ký' });
+  res.render('client/pages/auth/register.pug', { title: 'Đăng ký', googleOAuthEnabled });
 }
 
 // [POST] /auth/register - Xác thực OTP và tạo tài khoản

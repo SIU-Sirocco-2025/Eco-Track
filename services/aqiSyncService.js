@@ -282,7 +282,7 @@ const districtsList = [
 // Hàm sync realtime
 async function syncRealtimeData() {
   try {
-    const latestRecords = await HCMCAirHour.find()
+    const latestRecords = await HCMCAirHour.find({ to: { $lte: new Date() } })
       .sort({ to: -1 })
       .limit(12);
 
@@ -365,7 +365,7 @@ async function initialSync() {
   try {
     console.log('\n🔄 [Initial Sync] Starting...\n');
 
-    const airHourRecords = await HCMCAirHour.find()
+    const airHourRecords = await HCMCAirHour.find({ to: { $lte: new Date() } })
       .sort({ to: -1 })
       .limit(72);
 
