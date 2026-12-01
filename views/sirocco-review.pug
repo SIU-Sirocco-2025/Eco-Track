@@ -224,5 +224,16 @@ html(lang="vi")
         else
           p= selectedStatus ? 'Không có công việc được giao ở trạng thái này. Chọn Tất cả để xem các công việc khác.' : 'Bạn chưa được giao bản ghi nào.'
       else
-        p Đăng nhập để xem và xử lý các bản ghi được giao cho bạn.
-        a.action(href=loginPath || root + '/login') Đăng nhập với Sirocco
+        section.review-signin
+          p Đăng nhập bằng tài khoản được cấp quyền trên Sirocco Core (Keycloak OIDC PKCE) để xem và xử lý các bản ghi quan trắc PM2.5 được giao cho bạn.
+          a.action(href=loginPath || root + '/login') Đăng nhập với Sirocco
+          ul.review-pillars
+            li
+              strong Định danh SSO OIDC PKCE
+              span Phiên xác minh tách riêng 5 phút, kiểm tra quyền theo client role của Eco-Track.
+            li
+              strong Kiểm dịch &amp; Quy trình BPMN review-v2
+              span Snapshot số đo đi qua vùng cách ly SeaweedFS và ClamAV của Sirocco Core trước khi duyệt hoặc yêu cầu bổ sung.
+            li
+              strong Đối soát Outbox &amp; Lưu trữ SHA-256
+              span Giữ nguyên MongoDB riêng của Eco-Track và đối chiếu kết luận qua journal Core khi có gián đoạn.

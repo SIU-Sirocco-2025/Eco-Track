@@ -20,10 +20,10 @@ jobs:
           node-version: "22.16.0"
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Kiểm tra cú pháp module tích hợp Sirocco
+      - name: Kiểm tra cú pháp module tích hợp Sirocco và tệp client chính
         run: |
-          for file in integrations/sirocco/*.js; do
+          for file in integrations/sirocco/*.js public/client/js/script.js public/client/js/forecast.js public/client/js/docs.js public/client/js/tinymce-config.js; do
             node --check "$file"
           done
-      - name: Chạy bộ kiểm thử đơn vị tích hợp Sirocco
-        run: node --test test/sirocco-*.test.js
+      - name: Chạy toàn bộ kiểm thử đơn vị (tích hợp Sirocco, bảo mật, OpenAQ, UI)
+        run: node --test test/*.test.js

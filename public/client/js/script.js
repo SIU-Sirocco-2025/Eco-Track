@@ -13,7 +13,7 @@
     if (!value) return '--';
     const time = typeof value === 'number' ? new Date(value) : new Date(String(value));
     if (Number.isNaN(time.getTime())) return '--';
-    return time.toLocaleString('vi-VN', { hour12: false });
+    return time.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
   }
   function updateHeaderBadges(aqi, temp, ts) {
     const root = document.querySelector('.aqi-badge');
@@ -46,21 +46,21 @@
 
   const HCMC_BOUNDS = L.latLngBounds([10.40, 106.40], [10.97, 107.10]);
   const baseLayers = {
-    'Carto Light': L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 20,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-    }),
-    'Dark Matter': L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 20,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-    }),
-    'OpenStreetMap': L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    'Bản đồ sáng': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
+    }),
+    'Bản đồ tối': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }),
+    'Địa hình': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)'
     })
   };
 
-  let currentBaseLayer = baseLayers['Carto Light'];
+  let currentBaseLayer = baseLayers['Bản đồ sáng'];
   const map = L.map('aqi-map', {
     zoomControl: true,
     layers: [currentBaseLayer],
@@ -69,7 +69,10 @@
   });
   map.fitBounds(HCMC_BOUNDS);
   const layerControl = L.control.layers(baseLayers, null, { position: 'topleft', collapsed: true }).addTo(map);
-  map.on('baselayerchange', e => highlightBaseButtons(e.name));
+  map.on('baselayerchange', e => {
+    mapEl.classList.toggle('aqi-map-dark', e.name === 'Bản đồ tối');
+    highlightBaseButtons(e.name);
+  });
 
   const markerLayer = L.layerGroup().addTo(map);
   let voronoiLayer = null;
@@ -715,6 +718,7 @@
     map.removeLayer(currentBaseLayer);
     currentBaseLayer = baseLayers[name];
     currentBaseLayer.addTo(map);
+    mapEl.classList.toggle('aqi-map-dark', name === 'Bản đồ tối');
     highlightBaseButtons(name);
   }
 

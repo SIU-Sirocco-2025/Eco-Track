@@ -5,6 +5,7 @@
   const loadingEl = document.getElementById('forecast-loading');
   const errorEl = document.getElementById('forecast-error');
   const resultEl = document.getElementById('forecast-result');
+  if (!districtSelect || !btnForecast || !loadingEl || !errorEl || !resultEl) return;
 
   // Load danh sách quận
   async function loadDistricts() {
@@ -27,23 +28,29 @@
     }
   }
 
-  // Hàm phân loại AQI
+  // Hàm phân loại AQI (đồng nhất thang màu với bản đồ AQI)
   function getAQIClass(aqi) {
-    if (aqi <= 50) return { key: 'good', label: 'Tốt', color: '#2ecc71' };
-    if (aqi <= 100) return { key: 'moderate', label: 'Trung bình', color: '#f1c40f' };
-    if (aqi <= 150) return { key: 'unhealthy-for-sensitive', label: 'Nhạy cảm', color: '#e67e22' };
+    if (aqi <= 50) return { key: 'good', label: 'Tốt', color: '#1a9e3e' };
+    if (aqi <= 100) return { key: 'moderate', label: 'Trung bình', color: '#95d500' };
+    if (aqi <= 150) return { key: 'unhealthy-for-sensitive', label: 'Nhạy cảm', color: '#f1c40f' };
     if (aqi <= 200) return { key: 'unhealthy', label: 'Xấu', color: '#e67e22' };
-    if (aqi <= 300) return { key: 'very-unhealthy', label: 'Rất xấu', color: '#8e44ad' };
-    return { key: 'hazardous', label: 'Nguy hại', color: '#e74c3c' };
+    if (aqi <= 300) return { key: 'very-unhealthy', label: 'Rất xấu', color: '#ff8c00' };
+    return { key: 'hazardous', label: 'Nguy hại', color: '#d41e3a' };
   }
 
-  // Format thời gian
+  // Format thời gian theo giờ Việt Nam (Asia/Ho_Chi_Minh, UTC+7)
+  const vnHourFormatter = new Intl.DateTimeFormat('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    day: '2-digit',
+    month: '2-digit',
+    hour12: false
+  });
   function formatHour(timestamp) {
     const date = new Date(timestamp);
-    const hours = date.getHours().toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    return `${hours}h ${day}/${month}`;
+    if (Number.isNaN(date.getTime())) return '--';
+    const parts = Object.fromEntries(vnHourFormatter.formatToParts(date).map(p => [p.type, p.value]));
+    return `${parts.hour}h ${parts.day}/${parts.month}`;
   }
 
   // Vẽ biểu đồ đơn giản

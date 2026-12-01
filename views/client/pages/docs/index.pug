@@ -178,9 +178,9 @@ html(lang='vi')
                 .base-url-selector.mt-2
                   label(for='baseUrlSelect') Chọn môi trường:
                   select#baseUrlSelect.form-select.d-inline-block.ms-2(style='width: auto;')
+                    option(value='https://ecotrack.salgo.io.vn') Production (ecotrack.salgo.io.vn)
                     option(value='http://localhost:3000') Development (localhost:3000)
-                    option(value='https://ecotrack.asia') Production (ecotrack.asia)
-                  code#currentBaseUrl.ms-2 http://localhost:3000
+                  code#currentBaseUrl.ms-2 https://ecotrack.salgo.io.vn
 
           section#authentication.docs-section
             h2
@@ -692,7 +692,7 @@ html(lang='vi')
               li
                 strong Input features (72 giờ gần nhất):
                 ul
-                  li AQI US (aqius) - Chễ số chất lượng không khí chuẩn Mỹ
+                  li AQI US (aqius) - Chỉ số chất lượng không khí chuẩn Mỹ
                   li Main pollutant (mainus) - Chất gây ô nhiễm chính (chủ yếu là pm25)
                   li PM1 và PM2.5 - Hạt bụi mịn (µg/m³)
                   li Nhiệt độ (tp), độ ẩm tương đối (relativehumidity), áp suất (pr)
@@ -999,20 +999,20 @@ html(lang='vi')
                       {
                         "hour": 1,
                         "timestamp": "2025-12-07T11:00:00.000Z",
-                        "predictedAQI": 72,
-                        "quality": "moderate"
+                        "aqius": 72,
+                        "quality": "Trung Binh"
                       },
                       {
                         "hour": 2,
                         "timestamp": "2025-12-07T12:00:00.000Z",
-                        "predictedAQI": 68,
-                        "quality": "moderate"
+                        "aqius": 68,
+                        "quality": "Trung Binh"
                       },
                       {
                         "hour": 3,
                         "timestamp": "2025-12-07T13:00:00.000Z",
-                        "predictedAQI": 75,
-                        "quality": "moderate"
+                        "aqius": 75,
+                        "quality": "Trung Binh"
                       }
                       // ... 21 giờ tiếp theo
                     ],
@@ -1311,7 +1311,7 @@ html(lang='vi')
               i.fas.fa-file-contract
               div
                 strong License:
-                |  Dữ liệu NGSI‑LD do Eco‑Track xuất bản theo ODC‑BY 1.0 – xem
+                |  Dữ liệu NGSI‑LD do Eco‑Track xuất bản theo CC BY 4.0 – xem
                 a(href='/DATA_LICENSE.md', target='_blank') DATA_LICENSE.md
 
             .endpoint-info

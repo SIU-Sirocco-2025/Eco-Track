@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // © 2025 SIU_Sirocco – Phát hành theo GPL-3.0
 // This file is part of Eco-Track.
 // Eco-Track is free software: you can redistribute it and/or modify
@@ -17,12 +18,12 @@ function normalize(s = '') {
 }
 
 function aqiMeta(aqius) {
-  if (aqius <= 50)  return { level: 'good',                     label: 'Tốt',       color: '#2ecc71' };
-  if (aqius <= 100) return { level: 'moderate',                 label: 'Trung bình',color: '#f1c40f' };
+  if (aqius <= 50)  return { level: 'good',                     label: 'Tốt',       color: '#1a9e3e' };
+  if (aqius <= 100) return { level: 'moderate',                 label: 'Trung bình',color: '#95d500' };
   if (aqius <= 150) return { level: 'unhealthy-for-sensitive',  label: 'Nhạy cảm',  color: '#f1c40f' };
   if (aqius <= 200) return { level: 'unhealthy',                label: 'Xấu',       color: '#e67e22' };
-  if (aqius <= 300) return { level: 'very-unhealthy',           label: 'Rất xấu',   color: '#8e44ad' };
-  return             { level: 'hazardous',                      label: 'Nguy hại',  color: '#e74c3c' };
+  if (aqius <= 300) return { level: 'very-unhealthy',           label: 'Rất xấu',   color: '#ff8c00' };
+  return             { level: 'hazardous',                      label: 'Nguy hại',  color: '#d41e3a' };
 }
 
 function intensityFromAQI(aqius) {

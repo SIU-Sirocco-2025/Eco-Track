@@ -28,6 +28,7 @@ const system = require('./config/system');
 
 // Main
 const app = express();
+app.disable('x-powered-by');
 
 const port = process.env.PORT || 3000;
 
@@ -94,8 +95,11 @@ adminRoutes(app);
 apiRoutes(app); // Thêm dòng này
 
 
-// Serve static context
+// Serve static context and data license
 app.use('/context', express.static('public/context'));
+app.get('/DATA_LICENSE.md', (_req, res) => {
+    res.type('text/markdown; charset=utf-8').sendFile(path.join(__dirname, 'DATA_LICENSE.md'));
+});
 
 app.use((req, res) => {
     res.status(404).render('client/pages/errors/404', {

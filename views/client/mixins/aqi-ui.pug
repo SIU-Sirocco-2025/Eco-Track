@@ -49,10 +49,10 @@ mixin aqiMapControls()
         button.btn.btn-sm.btn-outline-primary.active(type='button', data-layer-toggle='markers')
           i.bi.bi-geo-alt.me-1
           | Điểm trạm
-      .btn-group(role='group', aria-label='Base map styles')
-        button.btn.btn-sm.btn-outline-secondary.active(type='button', data-map-style='Carto Light') Sáng
-        button.btn.btn-sm.btn-outline-secondary(type='button', data-map-style='Dark Matter') Tối
-        button.btn.btn-sm.btn-outline-secondary(type='button', data-map-style='OpenStreetMap') Cổ điển
+      .btn-group.aqi-style-group(role='group', aria-label='Base map styles')
+        button.btn.btn-sm.btn-outline-secondary.active(type='button', data-map-style='Bản đồ sáng') Sáng
+        button.btn.btn-sm.btn-outline-secondary(type='button', data-map-style='Bản đồ tối') Tối
+        button.btn.btn-sm.btn-outline-secondary(type='button', data-map-style='Địa hình') Địa hình
       button.btn.btn-sm.btn-outline-success(type='button', data-map-action='locate')
         i.bi.bi-crosshair.me-1
         | Vị trí của tôi
@@ -62,7 +62,7 @@ mixin aqiMapCard()
     .card-body
       #aqi-map(style='width:100%;height:520px;min-height:300px;border-radius:12px;overflow:hidden;')
       p.small.text-muted.mt-2
-        | Nền bản đồ từ OpenStreetMap/Carto. Vùng màu thể hiện mức độ AQI từ các trạm.
+        | Nền bản đồ từ OpenStreetMap &amp; OpenTopoMap (ODbL 1.0). Vùng màu thể hiện mức độ AQI từ các trạm.
 
 mixin aqiStationGrid()
   .aqi-stations.mt-4

@@ -1986,25 +1986,45 @@ body.aqi-safe .aqi-map-ring {
   margin-bottom: 0;
 }
 
-/* Mobile responsive - AQI Legend */
+/* Chế độ bản đồ tối thuần CSS trên nền OpenStreetMap (không phụ thuộc API key bên ngoài) */
+#aqi-map.aqi-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(94%) contrast(90%);
+}
+
+/* Mobile responsive - AQI Legend & Map Controls */
 @media (max-width: 576px) {
-  .aqi-legend.card { 
-    margin-bottom: 1rem; 
-    max-height: 200px;
-    overflow-y: auto;
+  .aqi-legend.card {
+    margin-bottom: 1rem;
   }
-  .aqi-legend .card-body { 
-    flex-wrap: wrap; 
-    gap: 0.5rem;
-    padding: 0.75rem;
-    font-size: 0.9rem;
-  }
-  .aqi-legend .d-inline-flex { 
-    flex-basis: calc(50% - 0.25rem);
+  .aqi-legend .card-body {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem !important;
+    padding: 0.85rem;
     font-size: 0.85rem;
   }
-  .aqi-legend .card-body > .d-inline-flex {
-    margin-right: 0.25rem;
+  .aqi-legend .card-body > .fw-semibold {
+    grid-column: 1 / -1;
+    margin-bottom: 0.1rem;
+  }
+  .aqi-legend .d-inline-flex {
+    font-size: 0.85rem;
+  }
+  .aqi-map-controls .card-body {
+    gap: 0.65rem !important;
+  }
+  .aqi-map-controls .btn-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .aqi-map-controls .btn-group .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .hero-breathing .container {
+    padding-bottom: 5.5rem !important;
   }
 }
 

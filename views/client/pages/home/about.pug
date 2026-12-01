@@ -267,117 +267,43 @@ block main
               i.bi.bi-info-circle.me-1
               | Dataset có sẵn qua API: AQI, PM1, PM2.5, temperature, humidity, pressure, wind
 
-  // Dataset & Data Quality
+  // Tích hợp Sirocco Core (DX-OS Open-Core)
   .bg-light.py-5
     .container
       h2.h3.mb-4.text-center
-        i.bi.bi-database.me-2.text-success
-        | Dataset & Chất lượng dữ liệu
-      .row.g-4.mb-4
-        .col-md-6
+        i.bi.bi-diagram-3.me-2.text-success
+        | Tích hợp Sirocco Core (DX-OS Open-Core)
+      p.text-center.text-muted.mx-auto.mb-4(style='max-width: 760px;')
+        | Từ phiên bản v2.0.0, Eco-Track giữ nguyên giao diện Pug/Leaflet, cơ sở dữ liệu MongoDB và mô hình dự báo LSTM độc lập, đồng thời kết nối qua HTTP tới nền tảng lõi headless Sirocco Core để dùng chung định danh SSO, kiểm dịch tệp và quy trình xác minh nguồn PM2.5.
+      .row.g-4
+        .col-md-4
           .card.h-100.border-0.shadow-sm
             .card-body
               h5.card-title
-                i.bi.bi-collection.me-2.text-primary
-                | Đặc điểm Dataset
-              ul.list-unstyled.mt-3
-                li.mb-2
-                  i.bi.bi-check-circle-fill.text-success.me-2
-                  strong Nguồn: 
-                  | OpenAQ API v3 - dữ liệu thực từ trạm quan trắc
-                li.mb-2
-                  i.bi.bi-check-circle-fill.text-success.me-2
-                  strong Tần suất: 
-                  | Thu thập mỗi giờ (24/7)
-                li.mb-2
-                  i.bi.bi-check-circle-fill.text-success.me-2
-                  strong Phạm vi: 
-                  | 16 khu vực tại TP.HCM
-                
-                
-        .col-md-6
+                i.bi.bi-shield-lock.me-2.text-success
+                | SSO OIDC PKCE &amp; Cô lập quyền
+              p.text-muted.small.mb-0
+                | Cán bộ xác minh đăng nhập qua Keycloak OIDC PKCE tại tuyến /sirocco/review với phạm vi quyền tách biệt hoàn toàn khỏi các ứng dụng khác dùng chung Core.
+        .col-md-4
           .card.h-100.border-0.shadow-sm
             .card-body
               h5.card-title
-                i.bi.bi-grid-3x3.me-2.text-primary
-                | Thông số đo lường
-              ul.list-unstyled.mt-3
-                li.mb-2
-                  strong AQI: 
-                  | Chỉ số chất lượng không khí (US & CN)
-                li.mb-2
-                  strong Pollutants: 
-                  | PM1, PM2.5, UM003 (particles/cm³)
-                li.mb-2
-                  strong Weather: 
-                  | Nhiệt độ, độ ẩm, áp suất
-                li.mb-2
-                  strong Wind: 
-                  | Tốc độ và hướng gió
-                li.mb-2
-                  strong Location: 
-                  | Tọa độ GeoJSON (lat, lng)
-      .row
-        .col-12
-          .card.border-0.shadow-sm.bg-white
+                i.bi.bi-file-earmark-check.me-2.text-success
+                | Kiểm dịch tệp &amp; Quy trình review-v2
+              p.text-muted.small.mb-0
+                | Bản chụp số đo kèm nguồn provenance đi qua vùng cách ly SeaweedFS và ClamAV của Core trước khi khởi chạy luồng Flowable BPMN xác minh hoặc yêu cầu bổ sung chứng cứ.
+        .col-md-4
+          .card.h-100.border-0.shadow-sm
             .card-body
-              h5.card-title.mb-3
-                i.bi.bi-file-earmark-spreadsheet.me-2.text-success
-                | Ví dụ Data Sample
-              .table-responsive
-                table.table.table-sm.table-hover
-                  thead.table-light
-                    tr
-                      th Timestamp
-                      th District
-                      th AQI
-                      th Temp(°C)
-                      th Humidity(%)
-                      th Wind(m/s)
-                  tbody
-                    tr
-                      td 2024-11-15 00:00
-                      td Quận 1
-                      td 
-                        span.badge(style='background: #ffff00; color: black;') 95
-                      td 28.5
-                      td 75
-                      td 3.5
-                    tr
-                      td 2024-11-15 01:00
-                      td Quận 1
-                      td 
-                        span.badge(style='background: #ffff00; color: black;') 98
-                      td 28.2
-                      td 76
-                      td 3.2
-                    tr
-                      td 2024-11-15 02:00
-                      td Quận 1
-                      td 
-                        span.badge(style='background: #ffff00; color: black;') 91
-                      td 27.8
-                      td 78
-                      td 2.8
-                    tr
-                      td 2024-11-15 00:00
-                      td Bình Thạnh
-                      td 
-                        span.badge(style='background: #ff7e00; color: white;') 107
-                      td 29.0
-                      td 73
-                      td 4.1
-                    tr
-                      td 2024-11-15 01:00
-                      td Bình Thạnh
-                      td 
-                        span.badge(style='background: #ff7e00; color: white;') 110
-                      td 28.7
-                      td 74
-                      td 3.9
-              p.text-muted.small.mt-3.mb-0
-                i.bi.bi-info-circle.me-1
-                | Dataset đầy đủ có sẵn qua API endpoints hoặc export CSV/JSON
+              h5.card-title
+                i.bi.bi-arrow-repeat.me-2.text-success
+                | Đối soát Outbox &amp; Chứng cứ SHA-256
+              p.text-muted.small.mb-0
+                | Outbox MongoDB giữ mã operationId bền vững để tự đối soát journal Core sau gián đoạn và xuất gói chứng cứ đối chiếu SHA-256 ngoại tuyến.
+      .text-center.mt-4
+        a.btn.btn-success(href='/sirocco/review')
+          i.bi.bi-check2-circle.me-2
+          | Mở không gian Xác minh nguồn
 
   // Technology Stack
   .container.py-5

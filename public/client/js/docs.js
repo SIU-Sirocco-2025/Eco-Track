@@ -6,8 +6,12 @@ document.addEventListener('DOMContentLoaded', function() {
   
   if (!baseUrlSelect) return;
 
-  // Load saved preference from localStorage
-  const savedBaseUrl = localStorage.getItem('eco-track-base-url') || 'http://localhost:3000';
+  // Chọn mặc định theo origin hiện hành nếu không có lựa chọn hợp lệ đã lưu
+  const knownOptions = Array.from(baseUrlSelect.options).map(o => o.value);
+  const currentOrigin = window.location.origin;
+  const defaultBaseUrl = knownOptions.includes(currentOrigin) ? currentOrigin : knownOptions[0];
+  const storedBaseUrl = localStorage.getItem('eco-track-base-url');
+  const savedBaseUrl = storedBaseUrl && knownOptions.includes(storedBaseUrl) ? storedBaseUrl : defaultBaseUrl;
   baseUrlSelect.value = savedBaseUrl;
   updateBaseUrl(savedBaseUrl);
 
@@ -28,13 +32,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const codeBlocks = document.querySelectorAll('code');
     codeBlocks.forEach(code => {
       let content = code.textContent;
-      
-      // Replace localhost:3000 or ecotrack.asia
+
+      // Replace localhost:3000, ecotrack.asia or ecotrack.salgo.io.vn
       content = content.replace(
-        /https?:\/\/(localhost:3000|ecotrack\.asia)/g, 
+        /https?:\/\/(localhost:3000|ecotrack\.asia|ecotrack\.salgo\.io\.vn)/g,
         baseUrl
       );
-      
+
       code.textContent = content;
     });
 
@@ -180,7 +184,7 @@ function testApiKey() {
   }
   
   // Test with a simple endpoint
-  fetch('/aqi/history/quan1?limit=1', {
+  fetch('/aqi/history/district1?limit=1', {
     headers: {
       'x-api-key': apiKey
     }

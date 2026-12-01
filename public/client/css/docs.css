@@ -35,6 +35,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
 }
 
 .logo {
@@ -51,8 +53,9 @@ body {
 
 .header-nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.25rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .header-nav a {
@@ -145,12 +148,16 @@ body {
 /* Main Content */
 .docs-main {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   padding: 3rem;
   background: white;
+  overflow-x: clip;
 }
 
 .docs-content {
   max-width: 900px;
+  min-width: 0;
 }
 
 .docs-section {
@@ -553,30 +560,54 @@ body {
 }
 
 @media (max-width: 768px) {
+  .docs-header .container {
+    padding: 0 1rem;
+  }
+
   .docs-section h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
-  
+
   .docs-section h2 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
-  
+
   .endpoint-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .city-keys-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .docs-main {
     padding: 1.5rem 1rem;
   }
-  
+
+  .code-block,
+  .code-block pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   .code-block pre {
     padding: 1rem;
   }
-  
+
+  .docs-section table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .docs-section code {
+    overflow-wrap: anywhere;
+  }
+
+  .base-url-selector {
+    flex-wrap: wrap;
+  }
+
   .docs-footer .container {
     flex-direction: column;
     gap: 1rem;

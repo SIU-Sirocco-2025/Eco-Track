@@ -1,9 +1,9 @@
 //- SPDX-License-Identifier: GPL-3.0-or-later
 mixin formatDateTime(time)
-    span #{moment(time).format('DD/MM/YYYY HH:mm:ss')}
+    span #{moment(time).utcOffset(420).format('DD/MM/YYYY HH:mm:ss')}
 
 mixin formatDate(time)
-    span #{moment(time).format('DD/MM/YYYY')}
+    span #{moment(time).utcOffset(420).format('DD/MM/YYYY')}
 
 mixin formatTime(time)
-    span #{moment(time).format('HH:mm:ss')}
+    span #{moment(time).utcOffset(420).format('HH:mm:ss')}

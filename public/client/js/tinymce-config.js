@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+if (typeof tinymce !== 'undefined' && document.querySelector('textarea[textarea-mce]')) {
 tinymce.init({
   selector: 'textarea[textarea-mce]',
   license_key: 'gpl', // thêm dòng này (Community)
@@ -29,3 +30,4 @@ tinymce.init({
   image_caption: true,
   content_style: 'body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size: 14px; }'
 });
+}
