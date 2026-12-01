@@ -6,10 +6,10 @@ authors:
   - name: "SIU Sirocco"
     affiliation: "Saigon International University (SIU)"
 repository-code: "https://github.com/SIU-Sirocco-2025/Eco-Track"
-url: "https://ecotrack.asia/"
+url: "https://ecotrack.salgo.io.vn/"
 license: GPL-3.0-or-later
-version: "2.0.0"
-date-released: "2026-11-28"
+version: "2.0.1"
+date-released: "2026-12-01"
 keywords:
   - air-quality
   - aqi

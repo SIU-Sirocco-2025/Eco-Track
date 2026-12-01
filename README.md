@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/media/ecotrack-v2.0.0-banner.png" alt="Eco-Track v2.0.0 Banner" width="100%" />
+<img src="docs/media/ecotrack-v2.0.1-banner.png" alt="Eco-Track v2.0.1 Banner" width="100%" />
 
 <h3>Hệ thống theo dõi, dự báo chất lượng không khí TP.HCM 24h (OpenAQ v3 · LSTM · NGSI-LD) và tích hợp xác minh nguồn PM2.5 qua Sirocco Core.</h3>
 
@@ -41,7 +41,7 @@ Từ phiên bản [`v2.0.0`](https://github.com/SIU-Sirocco-2025/Eco-Track/relea
 <summary>Giao diện bản đồ AQI, dự báo 24h và màn hình đối soát nguồn PM2.5</summary>
 
 <div align="center">
-  <img src="docs/media/ecotrack-v2.0.0-showcase.png" alt="Giao diện Eco-Track v2.0.0: Bản đồ AQI TP.HCM, Dự báo LSTM 24h và Tích hợp Sirocco Core" width="100%" />
+  <img src="docs/media/ecotrack-v2.0.1-showcase.png" alt="Giao diện Eco-Track v2.0.1: Bản đồ AQI OpenStreetMap, Dự báo LSTM 24h và Xác minh nguồn qua Sirocco Core" width="100%" />
 </div>
 
 </details>
@@ -77,7 +77,7 @@ Adapter tại [`integrations/sirocco/`](integrations/sirocco/README.md) chứng 
 ## Kiến trúc hệ thống
 
 <div align="center">
-  <img src="docs/media/ecotrack-architecture.svg" alt="Kiến trúc khối chức năng Eco-Track v2.0.0 và tích hợp Sirocco Core" width="100%" />
+  <img src="docs/media/ecotrack-architecture.svg" alt="Kiến trúc khối chức năng Eco-Track v2.0.1 và tích hợp Sirocco Core v0.2.2" width="100%" />
 </div>
 
 <details>
@@ -85,7 +85,7 @@ Adapter tại [`integrations/sirocco/`](integrations/sirocco/README.md) chứng 
 
 ```mermaid
 flowchart LR
-    accTitle: Kiến trúc Eco-Track v2.0.0 và kết nối Sirocco Core
+    accTitle: Kiến trúc Eco-Track v2.0.1 và kết nối Sirocco Core
     accDescr: Collector thu thập OpenAQ v3 lưu vào MongoDB riêng. Web Express/Pug phục vụ bản đồ AQI, API NGSI-LD, dự báo Python LSTM 24h và giao diện xác minh OIDC kết nối Sirocco Core qua Outbox.
     openaq["OpenAQ API v3 / Replay"] -->|"Thu thập mỗi giờ"| cron["Collector & Sync Service"]
     cron -->|"Lưu + sourceRecords"| mongo[("MongoDB Eco-Track")]

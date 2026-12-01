@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/media/ecotrack-v2.0.0-banner.png" alt="Eco-Track v2.0.0 Banner" width="100%" />
+<img src="docs/media/ecotrack-v2.0.1-banner.png" alt="Eco-Track v2.0.1 Banner" width="100%" />
 
 <h3>Air quality monitoring and 24-hour LSTM forecasting for Ho Chi Minh City (OpenAQ v3 · NGSI-LD), connected to Sirocco Core for PM2.5 source verification.</h3>
 
@@ -33,16 +33,41 @@ Starting from [`v2.0.0`](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/
 - REST & NGSI-LD API Docs: [ecotrack.salgo.io.vn/api/docs](https://ecotrack.salgo.io.vn/api/docs)
 - Sirocco Core SSO verification workspace: [ecotrack.salgo.io.vn/sirocco/review](https://ecotrack.salgo.io.vn/sirocco/review)
 
+<details open>
+<summary>Live AQI heatmap (OpenStreetMap), 24h LSTM forecast &amp; Sirocco Core verification UI</summary>
+
+<div align="center">
+  <img src="docs/media/ecotrack-v2.0.1-showcase.png" alt="Eco-Track v2.0.1 OpenStreetMap AQI map, 24h LSTM forecast, and Sirocco Core verification UI" width="100%" />
+</div>
+
+</details>
+
 ## Sirocco Core Integration
 
 The adapter in [`integrations/sirocco/`](integrations/sirocco/README.md) demonstrates plugging an existing brownfield application into a shared headless DX-OS core without rewriting its database or UI:
 
-- **Source provenance enforcement:** Collector records `sourceRecords` (`sensorId`, `mode`, `collectedAt`, `sourceEndpoint`). Records without provenance are rejected with `SOURCE_PROVENANCE_MISSING`.
-- **Two-zone quarantine & BPMN `review-v2`:** Observation snapshots pass through SeaweedFS quarantine and ClamAV scan on Core before Flowable starts the `review-v2` verification process (including evidence supplement loops).
-- **Scoped SSO:** Reviewers sign in via Keycloak OIDC PKCE (S256) at `/sirocco/review` with isolated 5-minute sessions stored in `sirocco_review_sessions`.
-- **Fault-tolerant outbox & SHA-256 archives:** The MongoDB outbox holds idempotent `operationId` entries with a 5-minute lease. If an HTTP response drops after Core commits, the worker reconciles from Core's journal and exports offline SHA-256 verifiable evidence bundles.
+<table>
+  <tr>
+    <td width="56%" valign="top">
+      <ul>
+        <li><strong>Source provenance enforcement:</strong> Collector records <code>sourceRecords</code> (<code>sensorId</code>, <code>mode</code>, <code>collectedAt</code>, <code>sourceEndpoint</code>). Records without provenance are rejected with <code>SOURCE_PROVENANCE_MISSING</code>.</li>
+        <li><strong>Two-zone quarantine &amp; BPMN <code>review-v2</code>:</strong> Observation snapshots pass through SeaweedFS quarantine and ClamAV scan on Core before Flowable starts the <code>review-v2</code> verification process (including evidence supplement loops).</li>
+        <li><strong>Scoped SSO:</strong> Reviewers sign in via Keycloak OIDC PKCE (S256) at <code>/sirocco/review</code> with isolated 5-minute sessions stored in <code>sirocco_review_sessions</code>.</li>
+        <li><strong>Fault-tolerant outbox &amp; SHA-256 archives:</strong> The MongoDB outbox holds idempotent <code>operationId</code> entries with a 5-minute lease. If an HTTP response drops after Core commits, the worker reconciles from Core's journal and exports offline SHA-256 verifiable evidence bundles.</li>
+      </ul>
+    </td>
+    <td width="44%" valign="top">
+      <p><strong>Live Journal Reconciliation Demo</strong></p>
+      <img src="docs/media/ecotrack-doi-soat.gif" alt="Eco-Track fault recovery reconciliation through Sirocco Core journal" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ## Architecture & APIs
+
+<div align="center">
+  <img src="docs/media/ecotrack-architecture.svg" alt="Eco-Track v2.0.1 system architecture and Sirocco Core v0.2.2 integration" width="100%" />
+</div>
 
 | Layer | Components | Role |
 | --- | --- | --- |
