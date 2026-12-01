@@ -12,8 +12,8 @@
 
 <p>
   <a href="https://ecotrack.salgo.io.vn"><img src="https://img.shields.io/badge/Live_Demo-ecotrack.salgo.io.vn-146C43?style=flat-square" alt="Live Demo" /></a>
-  <a href="https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-116D4A?style=flat-square" alt="Release v2.0.0" /></a>
-  <a href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/Sirocco_Core-v0.2.1-0B556B?style=flat-square" alt="Sirocco Core v0.2.1" /></a>
+  <a href="https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-116D4A?style=flat-square" alt="Release v2.0.1" /></a>
+  <a href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Sirocco_Core-v0.2.2-0B556B?style=flat-square" alt="Sirocco Core v0.2.2" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-1F6FEB?style=flat-square" alt="GPL-3.0" /></a>
   <a href="DATA_LICENSE.md"><img src="https://img.shields.io/badge/Open_Data-CC_BY_4.0-0E7490?style=flat-square" alt="CC BY 4.0" /></a>
   <img src="https://img.shields.io/badge/Node.js-22.16%2B-3C873A?style=flat-square" alt="Node.js 22.16+" />

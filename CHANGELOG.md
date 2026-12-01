@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [Unreleased]
+## [v2.0.1](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.1) - 2026-12-01
 
 ### Added
 
