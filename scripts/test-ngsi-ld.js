@@ -1,6 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // © 2025 SIU_Sirocco – Phát hành theo GPL-3.0
 // This file is part of Eco-Track.
-// ...existing license header...
 
 const axios = require('axios');
 

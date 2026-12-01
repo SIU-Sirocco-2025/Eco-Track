@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // © 2025 SIU_Sirocco – Phát hành theo GPL-3.0
 // This file is part of Eco-Track.
 // Eco-Track is free software: you can redistribute it and/or modify

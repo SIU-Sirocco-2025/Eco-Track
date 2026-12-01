@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [Unreleased]
+
+### Added
+
+- Bổ sung tệp `README.en.md` song ngữ Anh–Việt và gắn liên kết bản chạy thử trực tuyến (`https://ecotrack.salgo.io.vn`).
+- Phục vụ trực tiếp `/DATA_LICENSE.md` và bổ sung `public/robots.txt`, cập nhật `public/sitemap.xml` theo tên miền hiện hành.
+- Bổ sung bộ kiểm thử hồi quy `test/ui-quality.test.js` và mở rộng GitHub Actions CI chạy toàn bộ `test/*.test.js`.
+
+### Fixed
+
+- Thay thế lớp bản đồ CartoDB bị yêu cầu API key trên `/aqi` bằng OpenStreetMap, chế độ tối thuần CSS và OpenTopoMap nguồn mở.
+- Chuẩn hóa hiển thị thời gian theo múi giờ Việt Nam (`Asia/Ho_Chi_Minh`, UTC+7) trên trang chủ, bản đồ AQI và dự báo 24h.
+- Khắc phục lỗi JS runtime `TypeError` khi `forecast.js` chạy trên các trang không có biểu mẫu dự báo (`/about`).
+- Khắc phục tràn ngang trên thiết bị di động (`390×844`) ở `/api/docs` và `/auth/login`, sửa cắt khung chú giải AQI và nhóm nút bản đồ trên `/aqi`.
+- Nâng cấp bảo mật và thu thập dữ liệu: băm mật khẩu `scrypt-v1` kèm nâng cấp tự động từ MD5 cũ, khóa API riêng từng tài khoản, lưu phiên trong MongoDB, chặn cấu hình production thiếu `SESSION_SECRET`, chờ xác nhận SMTP khi gửi OTP, gộp số đo theo giờ UTC và bảo toàn số đo từng cảm biến khi OpenAQ trả thiếu.
+- Dọn trùng lặp mục Dataset trên `/about`, bổ sung giới thiệu tích hợp Sirocco Core, tinh chỉnh giao diện `/sirocco/review`, sửa lỗi chính tả/đồng nhất giấy phép `CC BY 4.0` trên `/api/docs` và chuẩn hóa `SPDX-License-Identifier: GPL-3.0-or-later` trên 100% tệp mã nguồn.
+
 ## [v2.0.0](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0) - 2026-11-28
 
 ### Added
@@ -45,8 +62,6 @@
   - Bổ sung kiểm tra tồn tại file tham số model, log cảnh báo rõ ràng khi thiếu hoặc sai tên file ([controllers/api/prediction.controller.js](controllers/api/prediction.controller.js), [predict_from_json.py](predict_from_json.py))
   - Sửa một số lỗi nhỏ trong quá trình parse JSON tham số LSTM cho từng quận (đảm bảo đúng kiểu và shape trước khi đưa vào model)
 - Làm rõ hơn thông báo lỗi prediction trả về cho client khi model không khả dụng hoặc dữ liệu đầu vào không đủ 72h
-
-// ...existing code...
 
 ## [v1.1.2](https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v1.1.2) - 2025-12-08
 

@@ -7,6 +7,11 @@
 <h3>Hệ thống theo dõi, dự báo chất lượng không khí TP.HCM 24h (OpenAQ v3 · LSTM · NGSI-LD) và tích hợp xác minh nguồn PM2.5 qua Sirocco Core.</h3>
 
 <p>
+  <strong>Tiếng Việt</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p>
+  <a href="https://ecotrack.salgo.io.vn"><img src="https://img.shields.io/badge/Live_Demo-ecotrack.salgo.io.vn-146C43?style=flat-square" alt="Live Demo" /></a>
   <a href="https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-116D4A?style=flat-square" alt="Release v2.0.0" /></a>
   <a href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/Sirocco_Core-v0.2.1-0B556B?style=flat-square" alt="Sirocco Core v0.2.1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-1F6FEB?style=flat-square" alt="GPL-3.0" /></a>
@@ -16,12 +21,12 @@
 </p>
 
 <p>
-  <a href="#tích-hợp-sirocco-core">Tích hợp Sirocco Core</a> ·
-  <a href="#kiến-trúc-hệ-thống">Kiến trúc</a> ·
-  <a href="#tính-năng-và-dự-báo-lstm-24h">Dự báo LSTM 24h</a> ·
-  <a href="#api-rest-và-ngsi-ld">API &amp; NGSI-LD</a> ·
-  <a href="#cài-đặt-và-chạy-thử">Cài đặt &amp; Chạy thử</a> ·
-  <a href="#tài-liệu-và-giấy-phép">Tài liệu &amp; Giấy phép</a>
+  <a href="https://ecotrack.salgo.io.vn">Bản thử trực tuyến</a> ·
+  <a href="https://ecotrack.salgo.io.vn/aqi">Bản đồ AQI</a> ·
+  <a href="https://ecotrack.salgo.io.vn/api/docs">API Docs</a> ·
+  <a href="https://ecotrack.salgo.io.vn/sirocco/review">Xác minh Sirocco</a> ·
+  <a href="#tích-hợp-sirocco-core">Tích hợp Core</a> ·
+  <a href="#cài-đặt-và-chạy-thử">Cài đặt</a>
 </p>
 
 </div>
@@ -154,7 +159,7 @@ curl -H "Accept: application/ld+json" \
   "http://localhost:3000/api/ngsi-ld/entities/district1/temporal?limit=24"
 ```
 
-Tham chiếu trực tuyến hệ thống mẫu (nếu máy chủ cộng đồng đang hoạt động): [ecotrack.asia](https://ecotrack.asia) · [API Docs](https://ecotrack.asia/api/docs).
+Bản thử trực tuyến đang chạy: [ecotrack.salgo.io.vn](https://ecotrack.salgo.io.vn) · [Bản đồ AQI](https://ecotrack.salgo.io.vn/aqi) · [API Docs](https://ecotrack.salgo.io.vn/api/docs) · [Xác minh nguồn qua Sirocco Core](https://ecotrack.salgo.io.vn/sirocco/review).
 
 ## Cài đặt và Chạy thử
 
@@ -199,10 +204,10 @@ npm run start:web                     # Mở http://localhost:3000 và /api/docs
 
 | Bộ kiểm thử | Lệnh chạy | Phạm vi xác minh |
 | --- | --- | --- |
-| **Unit tích hợp Sirocco** | `node --test test/sirocco-*.test.js` | Cú pháp, provenance `sourceRecords`, state machine `review-v2`, từ chối `complete()` sai version, chữ ký/token OIDC với MongoDB & provider fixture |
+| **Unit tích hợp &amp; vận hành** | `node --test test/*.test.js` | Cú pháp, provenance `sourceRecords`, state machine `review-v2`, từ chối `complete()` sai version, chữ ký OIDC, băm mật khẩu scrypt, gộp giờ OpenAQ UTC, OAuth Google và cấu hình bản đồ/múi giờ |
 | **Liên kết Core thật (local synthetic)** | `node scripts/verify-sirocco-integration.js` | Gateway/Core thật, isolation hai client, lease/retry, kiểm dịch ClamAV và đối chiếu SHA-256 về MongoDB |
 | **Kiểm chứng gói chứng cứ ngoại tuyến** | `node scripts/verify-sirocco-evidence.js` | Kiểm tra tính nhất quán lịch sử phiên bản và mã băm SHA-256 trên JSON xuất ngoại tuyến |
-| **GitHub Actions CI** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Tự động kiểm tra cú pháp module `integrations/sirocco/*.js` và chạy `test/sirocco-*.test.js` trên mỗi push/PR |
+| **GitHub Actions CI** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Tự động kiểm tra cú pháp và chạy toàn bộ `test/*.test.js` trên mỗi push/PR |
 
 ## Tài liệu và Giấy phép
 
