@@ -97,7 +97,7 @@ Eco-Track sử dụng các nguồn dữ liệu/tiles mở sau (không phải “
 Chi tiết về giấy phép dữ liệu mở do Eco-Track công bố xem tại:
 
 - [`DATA_LICENSE.md`](DATA_LICENSE.md) ghi **CC BY 4.0** và điều kiện ghi công của từng nguồn dữ liệu.
-- Phần “📊 Giấy Phép Dữ Liệu Mở” trong [`README.md`](README.md).
+- Mục “Tài liệu và Giấy phép” trong [`README.md`](README.md) và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
