@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 name: Báo lỗi Eco-Track
 description: Gửi thông tin giúp đội tái hiện lỗi ở bản đồ AQI, dự báo LSTM hoặc kết nối Sirocco Core.
 body:
@@ -8,7 +9,7 @@ body:
     id: version
     attributes:
       label: Phiên bản / Commit SHA
-      description: Ví dụ `v2.0.0` hoặc mã SHA hiện tại.
+      description: Ví dụ `v2.0.1` hoặc mã SHA hiện tại.
     validations:
       required: true
   - type: textarea

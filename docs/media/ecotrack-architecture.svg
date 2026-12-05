@@ -1100,8 +1100,8 @@ opened. The complete license is preserved in
         <text x="206" y="606" class="t-messagebus" font-size="7" text-anchor="middle">Idempotent</text>
         </g>
 
-        <g id="node-core_gw" data-node-id="core_gw" data-node-label="Sirocco Core Gateway" tabindex="0" role="button" aria-label="Focus Sirocco Core Gateway, Keycloak OIDC PKCE · Flowable review-v2 · ClamAV, Architecture component" aria-pressed="false" data-node-kind="security" data-node-sublabel="Keycloak OIDC PKCE · Flowable review-v2 · ClamAV" data-node-tag="v0.2.2" data-node-context="Architecture component">
-          <title>Sirocco Core Gateway · Keycloak OIDC PKCE · Flowable review-v2 · ClamAV · Architecture component · v0.2.2</title>
+        <g id="node-core_gw" data-node-id="core_gw" data-node-label="Sirocco Core Gateway" tabindex="0" role="button" aria-label="Focus Sirocco Core Gateway, Keycloak OIDC PKCE · Flowable review-v2 · ClamAV, Architecture component" aria-pressed="false" data-node-kind="security" data-node-sublabel="Keycloak OIDC PKCE · Flowable review-v2 · ClamAV" data-node-tag="v0.2.4" data-node-context="Architecture component">
+          <title>Sirocco Core Gateway · Keycloak OIDC PKCE · Flowable review-v2 · ClamAV · Architecture component · v0.2.4</title>
           <rect x="280.2" y="732" width="256" height="72" rx="8" class="c-mask"/>
           <rect x="280.2" y="732" width="256" height="72" rx="8" class="c-security" data-animate="node" style="--step: 6; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(286.2 738) scale(0.6875)">
@@ -1110,7 +1110,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="408.2" y="766" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Sirocco Core Gateway</text>
         <text x="408.2" y="782" class="t-muted" font-size="8.6" text-anchor="middle">Keycloak OIDC PKCE · Flowable review-v2 · ClamAV</text>
-        <text x="408.2" y="796" class="t-security" font-size="7" text-anchor="middle">v0.2.2</text>
+        <text x="408.2" y="796" class="t-security" font-size="7" text-anchor="middle">v0.2.4</text>
         </g>
 
         <!-- Connection labels -->

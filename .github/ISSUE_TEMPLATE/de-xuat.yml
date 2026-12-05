@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 name: Đề xuất tính năng Eco-Track
 description: Đề xuất cải tiến dữ liệu quan trắc, API NGSI-LD, dự báo hoặc luồng review-v2 với Sirocco Core.
 body:

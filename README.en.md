@@ -13,7 +13,7 @@
 <p>
   <a href="https://ecotrack.salgo.io.vn"><img src="https://img.shields.io/badge/Live_Demo-ecotrack.salgo.io.vn-146C43?style=flat-square" alt="Live Demo" /></a>
   <a href="https://github.com/SIU-Sirocco-2025/Eco-Track/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Release-v2.0.1-116D4A?style=flat-square" alt="Release v2.0.1" /></a>
-  <a href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.3"><img src="https://img.shields.io/badge/Sirocco_Core-v0.2.3-0B556B?style=flat-square" alt="Sirocco Core v0.2.3" /></a>
+  <a href="https://github.com/SIU-Sirocco-2026/sirocco-core/releases/tag/v0.2.4"><img src="https://img.shields.io/badge/Sirocco_Core-v0.2.4-0B556B?style=flat-square" alt="Sirocco Core v0.2.4" /></a>
   <a href="https://core.salgo.io.vn"><img src="https://img.shields.io/badge/Core_Landing-core.salgo.io.vn-0F766E?style=flat-square" alt="Sirocco Core Landing" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-1F6FEB?style=flat-square" alt="GPL-3.0" /></a>
   <a href="DATA_LICENSE.md"><img src="https://img.shields.io/badge/Open_Data-CC_BY_4.0-0E7490?style=flat-square" alt="CC BY 4.0" /></a>
@@ -67,7 +67,7 @@ The adapter in [`integrations/sirocco/`](integrations/sirocco/README.md) demonst
 ## Architecture & APIs
 
 <div align="center">
-  <img src="docs/media/ecotrack-architecture.svg" alt="Eco-Track v2.0.1 system architecture and Sirocco Core v0.2.3 integration" width="100%" />
+  <img src="docs/media/ecotrack-architecture.svg" alt="Eco-Track v2.0.1 system architecture and Sirocco Core v0.2.4 integration" width="100%" />
 </div>
 
 | Layer | Components | Role |
