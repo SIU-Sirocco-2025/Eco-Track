@@ -4,6 +4,7 @@ Các bộ dữ liệu được cung cấp bởi Eco-Track (qua API thường và
 
 - Creative Commons Attribution 4.0 International (CC BY 4.0)  
   - https://creativecommons.org/licenses/by/4.0/
+  - Bản toàn văn lưu trong kho: [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)
 
 Bạn được phép sao chép, sử dụng, phân phối, sửa đổi và xây dựng dựa trên dữ liệu với điều kiện ghi công nguồn dữ liệu theo mục “Ghi công bắt buộc”.
 
@@ -66,6 +67,11 @@ Giấy phép CC BY 4.0 áp dụng cho dữ liệu do hệ thống Eco‑Track x�
 
 - Bản mô tả/ngữ cảnh JSON‑LD và ontology mapping phục vụ liên kết dữ liệu mở:
   - [public/context.jsonld](public/context.jsonld), [config/ngsi-ld-context.js](config/ngsi-ld-context.js), tài liệu tại [views/client/pages/docs/index.pug](views/client/pages/docs/index.pug)
+
+- Tệp dữ liệu tĩnh và tham số mô hình đi kèm trong kho (ánh xạ đường dẫn tại [REUSE.toml](REUSE.toml)):
+  - Dữ liệu mẫu và kết quả đánh giá: [data.csv](data.csv), [evaluation_results.csv](evaluation_results.csv)
+  - Ranh giới quận/huyện TP.HCM dạng GeoJSON: [public/client/data/hcmc-districts.geojson](public/client/data/hcmc-districts.geojson)
+  - Tham số chuẩn hóa mô hình LSTM theo khu vực: thư mục `model_params/` (`model_params/lstm_params_*.json`)
 
 Ngoại lệ và điều kiện bổ sung liên quan đến dữ liệu nguồn mở bên thứ ba được nêu ở mục 3.
 

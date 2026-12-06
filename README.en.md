@@ -112,7 +112,7 @@ node --test test/*.test.js
 ## Documentation & Licenses
 
 - Code license: [GNU GPL-3.0-or-later](LICENSE)
-- Open data license: [CC BY 4.0](DATA_LICENSE.md)
+- Open data license: [CC BY 4.0](DATA_LICENSE.md) · [REUSE.toml](REUSE.toml)
 - Third-party notices & dependencies: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [DEPENDENCIES_LICENSES.md](DEPENDENCIES_LICENSES.md)
 - Ecosystem overview: [Sirocco Core (`core.salgo.io.vn`)](https://core.salgo.io.vn) · [Sirocco SchoolOps (`schoolops.salgo.io.vn`)](https://schoolops.salgo.io.vn)
 - Integration docs: [integrations/sirocco/README.md](integrations/sirocco/README.md) · [REVIEW-V2.md](integrations/sirocco/REVIEW-V2.md) · [DECISION-ARCHIVE.md](integrations/sirocco/DECISION-ARCHIVE.md)

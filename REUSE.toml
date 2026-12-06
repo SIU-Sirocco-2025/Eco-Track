@@ -1,0 +1,36 @@
+version = 1
+
+[[annotations]]
+path = [
+  "data.csv",
+  "evaluation_results.csv",
+  "public/client/data/hcmc-districts.geojson",
+  "public/context.jsonld",
+  "model_params/*.json"
+]
+SPDX-FileCopyrightText = "2025-2026 SIU Sirocco contributors (Eco-Track Open Data)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+  "package.json",
+  "package-lock.json",
+  "requirements.txt",
+  ".vscode/extensions.json",
+  ".editorconfig",
+  ".gitignore",
+  "public/robots.txt",
+  "CITATION.cff",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "DATA_LICENSE.md",
+  "DEPENDENCIES_LICENSES.md",
+  "PM2_GUIDE.md",
+  "RELEASE_GUIDE.md",
+  "ROADMAP.md",
+  "SECURITY.md",
+  "docs/media/**",
+  "public/client/image/**"
+]
+SPDX-FileCopyrightText = "2025-2026 SIU Sirocco contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
